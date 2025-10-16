@@ -1,0 +1,12 @@
+# ======= FRONTEND =======
+frontend/node_modules/
+frontend/dist/
+
+# ======= BACKEND =======
+backend/node_modules/
+backend/.env
+
+# ======= COMMON =======
+.vscode/
+.DS_Store
+Thumbs.db
