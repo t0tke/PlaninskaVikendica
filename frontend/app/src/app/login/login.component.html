@@ -1,8 +1,135 @@
-Username: <input type="text" [(ngModel)]="username">
-<br/>
-Password: <input type="password" [(ngModel)]="password">
-<br/>
-<button (click)="login()">Login</button>
-<span>{{message}}</span>
-<hr/>
-<a routerLink="register">Register</a>
+<section id="login">
+  <div class="container-fluid">
+    <div class="row justify-content-center align-items-center vh-100">
+      <div class="col-md-6 col-lg-5">
+        <div class="accordion" id="accordionExample">
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button"
+                data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                aria-expanded="true" aria-controls="collapseOne">
+                Login
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show"
+              aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <form action="#" class="row g-3">
+                  <div class="col-md-12">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" required [(ngModel)]="username" name="username">
+                </div>
+                  <div class="col-md-12">
+                    <label for="exampleInputPassword1" class="form-label">Password
+                    </label>
+                    <input type="password" class="form-control" id="exampleInputPassword1" name="password" [(ngModel)]="password">
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" id="checkbox">
+                      <label for="checkbox" class="form-check-label">Remember me</label>
+                    </div>
+                    <a href="#" class="f-password"><u>Forgot Password</u></a>
+                  </div>
+                  <div class="col-md-12">
+                    <button class="btn btn-primary border-0" (click)="login()">Login</button>
+                  </div>
+                  <div class="col-md-12 text-center mt-2">
+                    @if(message!=""){
+                    <div class="message-error">
+                        {{ message }}
+                    </div>
+                    }
+                </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                aria-expanded="false" aria-controls="collapseTwo">
+                Register
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse"
+            aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <form id="registerForm" class="row g-3" novalidate>
+
+                <div class="col-md-6">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" required name="user.username" [(ngModel)]="user.username">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email </label>
+                    <input type="email" class="form-control" id="email" required placeholder="example@gmail.com" name="user.email" [(ngModel)]="user.email">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Password </label>
+                    <input type="password" class="form-control" id="password" required name="user.password" [(ngModel)]="user.password">
+                    <div class="form-text">6–10 karaktera, bar 1 veliko, 3 mala, 1 broj, 1 specijalni znak, mora početi slovom.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Ime</label>
+                    <input type="text" class="form-control" id="firstname" name="user.firstname" [(ngModel)]="user.firstname">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Prezime</label>
+                    <input type="text" class="form-control" id="lastname" name="user.lastname" [(ngModel)]="user.lastname">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Pol</label>
+                    <select class="form-select" id="gender" name="type" [(ngModel)]="user.gender">
+                    <option value="">Select...</option>
+                    <option value="M" >Muško</option>
+                    <option value="Z">Žensko</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Adresa</label>
+                    <input type="text" class="form-control" id="address" name="user.address" [(ngModel)]="user.address">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Telefon</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="+381601234567" name="user.phone" [(ngModel)]="user.phone">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Kreditna kartica</label>
+                    <div class="input-group">
+                    <input type="text" class="form-control" id="creditCard" placeholder="xxxx xxxx xxxx xxxx" name="user.creditCard" [(ngModel)]="user.creditCard">
+                    <span class="input-group-text" id="cardIcon">💳</span>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Profilna slika (100x100 - 300x300 px, JPG/PNG)</label>
+                    <input type="file" class="form-control" id="profileImage" accept="image/png, image/jpeg">
+                </div>
+
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </div>
+
+                </form>
+            </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

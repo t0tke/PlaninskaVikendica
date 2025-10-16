@@ -17,6 +17,7 @@ export class UserService {
       username: u,
       password: p
     }
+    alert(JSON.stringify(data));
     return this.httpClient.post<User>("http://localhost:4000/users/login", data)
   }
 
