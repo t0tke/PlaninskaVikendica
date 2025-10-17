@@ -19,8 +19,6 @@ export class RegisterComponent {
   message = ""
 
   register(){
-    this.userService.register(this.user).subscribe(data=>{
-      this.message = data.message
-    })
+  
   }
 }

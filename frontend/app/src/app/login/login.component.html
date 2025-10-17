@@ -15,7 +15,7 @@
             <div id="collapseOne" class="accordion-collapse collapse show"
               aria-labelledby="headingOne" data-bs-parent="#accordionExample">
               <div class="accordion-body">
-                <form action="#" class="row g-3">
+                <form #loginForm="ngForm" action="#" class="row g-3">
                   <div class="col-md-12">
                     <label class="form-label">Username</label>
                     <input type="text" class="form-control" id="username" required [(ngModel)]="username" name="username">
@@ -23,7 +23,7 @@
                   <div class="col-md-12">
                     <label for="exampleInputPassword1" class="form-label">Password
                     </label>
-                    <input type="password" class="form-control" id="exampleInputPassword1" name="password" [(ngModel)]="password">
+                    <input type="password" class="form-control" id="exampleInputPassword1" required name="password" [(ngModel)]="password">
                   </div>
                   <div class="d-flex justify-content-between">
                     <div class="form-check">
@@ -33,11 +33,11 @@
                     <a href="#" class="f-password"><u>Forgot Password</u></a>
                   </div>
                   <div class="col-md-12">
-                    <button class="btn btn-primary border-0" (click)="login()">Login</button>
+                    <button class="btn btn-primary border-0" [disabled]="!loginForm.form.valid" (click)="login()">Login</button>
                   </div>
                   <div class="col-md-12 text-center mt-2">
                     @if(message!=""){
-                    <div class="message-error">
+                    <div  #errorMsg class="message-error">
                         {{ message }}
                     </div>
                     }
@@ -58,70 +58,113 @@
             <div id="collapseTwo" class="accordion-collapse collapse"
             aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
             <div class="accordion-body">
-                <form id="registerForm" class="row g-3" novalidate>
+                <form  #registerForm="ngForm" id="registerForm" class="row g-3" (ngSubmit)="register()" novalidate>
 
                 <div class="col-md-6">
                     <label class="form-label">Username</label>
-                    <input type="text" class="form-control" id="username" required name="user.username" [(ngModel)]="user.username">
+                    <input type="text" class="form-control" id="username" required name="username" [(ngModel)]="user.username">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Email </label>
-                    <input type="email" class="form-control" id="email" required placeholder="example@gmail.com" name="user.email" [(ngModel)]="user.email">
+                    <input type="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" class="form-control" id="email" required placeholder="example@gmail.com" name="email" [(ngModel)]="user.email" #emailModel="ngModel">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Password </label>
-                    <input type="password" class="form-control" id="password" required name="user.password" [(ngModel)]="user.password">
-                    <div class="form-text">6–10 karaktera, bar 1 veliko, 3 mala, 1 broj, 1 specijalni znak, mora početi slovom.</div>
+                    <input type="password" class="form-control" id="password" required name="password" [(ngModel)]="user.password">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Ime</label>
-                    <input type="text" class="form-control" id="firstname" name="user.firstname" [(ngModel)]="user.firstname">
+                    <input type="text" class="form-control" id="firstname" required name="firstname" [(ngModel)]="user.firstname">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Prezime</label>
-                    <input type="text" class="form-control" id="lastname" name="user.lastname" [(ngModel)]="user.lastname">
+                    <input type="text" class="form-control" id="lastname" required name="lastname" [(ngModel)]="user.lastname">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Pol</label>
-                    <select class="form-select" id="gender" name="type" [(ngModel)]="user.gender">
-                    <option value="">Select...</option>
-                    <option value="M" >Muško</option>
+                    <select class="form-select" id="gender" name="gender" required [(ngModel)]="user.gender">
+                    <option value="">Izaberi...</option>
+                    <option value="M" selected>Muško</option>
                     <option value="Z">Žensko</option>
                     </select>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Adresa</label>
-                    <input type="text" class="form-control" id="address" name="user.address" [(ngModel)]="user.address">
+                    <input type="text" class="form-control" id="address" required name="address" [(ngModel)]="user.address">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Telefon</label>
-                    <input type="tel" class="form-control" id="phone" placeholder="+381601234567" name="user.phone" [(ngModel)]="user.phone">
+                    <input type="tel" class="form-control" id="phone" pattern="^\+3816\d{7,8}$" required placeholder="+381601234567" name="phone" [(ngModel)]="user.phone">
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Kreditna kartica</label>
-                    <div class="input-group">
-                    <input type="text" class="form-control" id="creditCard" placeholder="xxxx xxxx xxxx xxxx" name="user.creditCard" [(ngModel)]="user.creditCard">
-                    <span class="input-group-text" id="cardIcon">💳</span>
-                    </div>
+                  <label class="form-label">Kreditna kartica</label>
+                  <div class="input-group">
+                    <input required
+                      type="text" 
+                      class="form-control" 
+                      id="creditCard" 
+                      placeholder="xxxx xxxx xxxx xxxx"
+                      name="creditCard"
+                      [(ngModel)]="user.creditCard"
+                      (input)="cardType()">
+
+                    @if(typeCard == "visa"){
+                      <span class="input-group-text card-icon">
+                        <img src="assets/Visa_Card.svg" alt="Visa">
+                      </span>
+                    }
+                    @else if (typeCard == "master"){
+                      <span class="input-group-text card-icon">
+                        <img src="assets/Master_Card.svg" alt="MasterCard">
+                      </span>
+                    }
+                    @else if (typeCard == "dina"){
+                      <span class="input-group-text card-icon">
+                        <img src="assets/Dina_Card.svg" alt="Dina">
+                      </span>
+                    }
+                  </div>
                 </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Pol</label>
+                    <select class="form-select" id="type" name="type" required [(ngModel)]="user.type">
+                    <option value="">Izaberi...</option>
+                    <option value="turista" selected>Turista</option>
+                    <option value="vlasnik">Vlasnik</option>
+                    </select>
+                </div>
+
 
                 <div class="col-md-12">
                     <label class="form-label">Profilna slika (100x100 - 300x300 px, JPG/PNG)</label>
-                    <input type="file" class="form-control" id="profileImage" accept="image/png, image/jpeg">
+                    <input type="file" class="form-control" #fileInput id="profileImage" accept="image/png, image/jpeg" 
+                    (change)="selected($event)">
                 </div>
 
                 <div class="col-md-12 text-center">
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                    <button type="submit" [disabled]="!registerForm.form.valid" class="btn btn-primary w-100">Register</button>
                 </div>
-
+                <div class="col-md-12 text-center mt-2">
+                    @if(messageR!="" && messageR!='Sačekajte da budete aktivirani'){
+                    <div #errorMsgR class="message-error">
+                        {{ messageR }}
+                    </div>
+                    }
+                    @else if(messageR!="" && messageR=='Sačekajte da budete aktivirani'){
+                      <div #errorMsgR class="message-ok">
+                        {{ messageR }}
+                      </div>
+                    }
+                </div> 
                 </form>
             </div>
             </div>

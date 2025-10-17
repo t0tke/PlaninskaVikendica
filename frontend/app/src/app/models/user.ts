@@ -7,7 +7,7 @@ export class User {
   address: string = "";
   phone: string = "";
   email: string = "";
-  profileImage: string = "";
+  profileImage: string=""
   creditCard: string = "";
   type: "turista" | "vlasnik" | "admin" | "" = "";  
   active: boolean = false;

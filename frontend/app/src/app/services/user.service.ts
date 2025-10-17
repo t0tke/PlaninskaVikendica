@@ -17,11 +17,10 @@ export class UserService {
       username: u,
       password: p
     }
-    alert(JSON.stringify(data));
     return this.httpClient.post<User>("http://localhost:4000/users/login", data)
   }
 
-  register(u: User){
-    return this.httpClient.post<Message>("http://localhost:4000/users/register", u)
+  register(f: FormData){
+    return this.httpClient.post<Message>("http://localhost:4000/users/register", f)
   }
 }

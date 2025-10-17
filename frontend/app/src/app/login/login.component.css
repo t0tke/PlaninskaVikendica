@@ -57,3 +57,32 @@ body{
   animation: fadeIn 0.3s ease-in-out;
 }
 
+.message-ok {
+  color: #0f5132;                /* tamno zelena za tekst */
+  background-color: #d1e7dd;     /* svetlozelena pozadina */
+  border: 1px solid #badbcc;     /* svetlozelena ivica */
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  margin-top: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.card-icon {
+  padding: 0 8px;             /* malo razmaka levo-desno */
+  background-color: white;    /* ista boja kao input polje */
+  border: 1px solid #ced4da;  /* kao i input border */
+  border-left: none;          /* da se spoji s inputom bez dvostruke linije */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon img {
+  width: 35px;     /* prilagodi veličinu ikonice */
+  height: auto;
+  object-fit: contain;
+}
+
+
