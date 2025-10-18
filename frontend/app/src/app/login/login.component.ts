@@ -46,9 +46,11 @@ export class LoginComponent {
         }, 100);
       }
       else if(data.type=="turista" && data.active){
+        localStorage.setItem("loggedIn",JSON.stringify(data.username));
         this.router.navigate(['turista'])
       }
       else if(data.type=="vlasnik" && data.active){
+        localStorage.setItem("loggedIn",JSON.stringify(data.username));
         this.router.navigate(["vlasnik"])
       }
       else{

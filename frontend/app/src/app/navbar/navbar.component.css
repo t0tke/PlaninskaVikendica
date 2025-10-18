@@ -1,0 +1,19 @@
+    /* --- Stil za ikone i avatar --- */
+    .nav-icon {
+      color: #6c757d;
+      font-size: 1.2rem;
+      margin-right: 1.2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-icon:hover {
+      color: #343a40;
+    }
+    .profile-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+    }
+    .navbar-shadow {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }

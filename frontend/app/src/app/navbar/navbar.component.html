@@ -1,0 +1,70 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="../../assets/Mountain3.svg" width="30" height="30" class="d-inline-block align-top me-2" alt="">
+      <strong>Vikendica+</strong>
+    </a>
+
+    <!-- Hamburger (za male ekrane) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Glavni sadržaj -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Leva strana -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Početna</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Vikendice</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">O nama</a></li>
+      </ul>
+
+      <!-- Desna strana -->
+      <div class="d-flex align-items-center">
+
+        <!-- 🔍 SEARCH DROPDOWN -->
+        <div class="dropdown">
+          <a href="#" class="nav-link px-2" id="searchDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-search" style="font-size: 1.3rem;"></i>
+          </a>
+
+          <!-- Dropdown sadržaj -->
+          <div class="dropdown-menu dropdown-menu-end p-3 shadow" style="min-width: 250px;">
+            <form class="d-flex flex-column gap-2">
+              <input type="text" class="form-control" placeholder="Naziv vikendice">
+              <input type="text" class="form-control" placeholder="Mesto">
+              <button class="btn btn-success w-100 mt-1" type="submit">Pretraži</button>
+            </form>
+          </div>
+        </div>
+
+                <!-- 👤 AVATAR DROPDOWN -->
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-decoration-none" id="avatarDropdown"
+            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="../../assets/avatar-svgrepo-com.svg" height="32" width="32"
+                class="rounded-circle border border-1 shadow-sm" alt="Avatar">
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="avatarDropdown">
+            <li><a class="dropdown-item" href="#">Moj profil</a></li>
+            <li><a class="dropdown-item" href="#">Podešavanja</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger fw-semibold" href="#">Odjavi se</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-center" href="#">🔑 Login</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
