@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms'
 import { UserService } from '../services/user.service';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../models/user';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -36,6 +37,7 @@ export class LoginComponent {
 
 
   user:User=new User();
+  private auth=inject(AuthService)
 
   login(){
     this.userService.login(this.username, this.password).subscribe(data=>{
@@ -45,13 +47,16 @@ export class LoginComponent {
           this.scrollToMessage();
         }, 100);
       }
-      else if(data.type=="turista" && data.active){
-        localStorage.setItem("loggedIn",JSON.stringify(data.username));
-        this.router.navigate(['turista'])
+      else if (data.type == "turista" && data.active) {
+        localStorage.setItem("loggedIn", JSON.stringify(data.username));
+        this.auth.updateUser('turista', data.profileImage);
+        this.router.navigate(["turista"]);
       }
-      else if(data.type=="vlasnik" && data.active){
-        localStorage.setItem("loggedIn",JSON.stringify(data.username));
-        this.router.navigate(["vlasnik"])
+
+      else if (data.type == "vlasnik" && data.active) {
+        localStorage.setItem("loggedIn", JSON.stringify(data.username));
+        this.auth.updateUser('vlasnik', data.profileImage);
+        this.router.navigate(["vlasnik"]);
       }
       else{
         this.message="Niste aktivirani"

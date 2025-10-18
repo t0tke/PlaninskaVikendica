@@ -3,6 +3,7 @@ import { User } from '../models/user';
 import { FormsModule } from '@angular/forms';
 import { ProfileService } from '../services/profile.service';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../services/auth.service';
 declare var bootstrap: any;
 
 @Component({
@@ -36,6 +37,10 @@ export class ProfileComponent implements OnInit, AfterViewInit{
         this.newPassword = '';
         this.confirmPassword = '';
         this.messagePass = "";
+        this.auth.updateUser(
+          (this.loggedIn.type || 'guest') as 'guest' | 'turista' | 'vlasnik' | 'admin',
+          data.profileImage
+        );
       })
   }
   
@@ -55,6 +60,7 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   phone:string=""
   creditCard:string=""
   private profileService=inject(ProfileService)
+  private auth=inject(AuthService)
 
   private scrollToMessage() {
     if (this.errorMsg) {
