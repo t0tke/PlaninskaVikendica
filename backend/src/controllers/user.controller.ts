@@ -1,6 +1,9 @@
 import express from 'express'
 import UserM from '../models/user'
 import bcrypt from 'bcrypt'
+import { Request, Response } from 'express-serve-static-core';
+import { ParsedQs } from 'qs';
+import user from '../models/user';
 
 const saltRounds = 10;
 
@@ -79,4 +82,88 @@ export class UserController{
 
         
     }
+
+    getUser = (req:express.Request, res:express.Response)=>{
+        let username=req.body.username;
+
+        UserM.findOne({username}).then(user=>{
+            res.json(user)
+        }).catch(err=>{
+            console.log(err)
+        })
+    }
+
+    updateUser = (req: express.Request, res: express.Response)=>{
+        console.log('>>> updateUser pozvan!');
+        console.log(req.body); 
+        console.log(req.file); 
+
+        UserM.updateOne(
+        { username: req.body.username },
+        {
+            $set: {
+            firstname: req.body.firstname,
+            lastname: req.body.lastname,
+            address: req.body.address,
+            phone: req.body.phone,
+            email: req.body.email,
+            creditCard: req.body.creditCard,
+            profileImage: req.file ? req.file.filename : req.body.profileImage
+            }
+        }
+        )
+        .then(ok => {
+            res.json({ message: "Uspešno" });
+        })
+        .catch(err => {
+            console.log(err);
+            res.json({ message: "Greška prilikom ažuriranja" });
+        });
+    }
+
+    
+
+
+    changePass = (req: express.Request, res: express.Response) => {
+        const username = req.body.username;
+        const oldPassword = req.body.oldPassword;
+        const newPassword = req.body.newPassword;
+
+        console.log("USAO U UPDATE")
+        
+        UserM.findOne({ username }).then((user) => {
+            if (!user) {
+                console.log("Korisnik nije pronadjen")
+                return res.json({ message: "Korisnik nije pronađen" });
+            }
+
+            bcrypt.compare(oldPassword, user.password as string).then((isMatch) => {
+                if (!isMatch) {
+                    console.log("Nije tacna stara")
+                    return res.json({ message: "Stara lozinka nije tačna" });
+                }
+
+                bcrypt.hash(newPassword, 10).then((hashed) => {
+                    UserM.updateOne({ username }, { $set: { password: hashed } }).then(() => {
+                        console.log("Uspesnoo")
+                        return res.json({ message: "Lozinka uspešno promenjena" });
+                        }).catch((err) => {
+                            console.error("Greška prilikom ažuriranja lozinke:", err);
+                            return res.json({ message: "Greška pri ažuriranju lozinke" });
+                        });
+                    }).catch((err) => {
+                        console.error("Greška prilikom heširanja:", err);
+                        return res.status(500).json({ message: "Greška pri heširanju lozinke" });
+                    });
+                }).catch((err) => {
+                    console.error("Greška prilikom poređenja lozinke:", err);
+                    return res.status(500).json({ message: "Greška pri proveri lozinke" });
+                });
+            }).catch((err) => {
+                console.error("Greška pri pronalaženju korisnika:", err);
+                return res.status(500).json({ message: "Greška na serveru" });
+            });
+    };
+
+
 }

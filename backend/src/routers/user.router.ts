@@ -8,6 +8,24 @@ userRouter.route('/login').post(
     (req, res)=>new UserController().login(req, res)
 )
 
-userRouter.route('/register').post(upload.single('profileImage'),(req, res) => new UserController().register(req, res));
+userRouter.post(
+  '/register',
+  upload.single('profileImage'),
+  (req, res) => new UserController().register(req, res)
+);
+
+userRouter.route('/profile/getUser').post(
+    (req,res)=>new UserController().getUser(req,res)
+)
+
+userRouter.post(
+  '/profile/updateUser',
+  upload.single('profileImage'),
+  (req, res) => new UserController().updateUser(req, res)
+);
+
+userRouter.route('/profile/changePass').post(
+    (req,res)=>new UserController().changePass(req,res)
+)
 
 export default userRouter;

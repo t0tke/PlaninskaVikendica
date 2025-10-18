@@ -53,8 +53,8 @@ class UserController {
                     address: req.body.address,
                     phone: req.body.phone,
                     creditCard: req.body.creditCard,
-                    type: "admin",
-                    active: "true",
+                    type: req.body.type,
+                    active: req.body.active,
                     profileImage: profileImage
                 };
                 new user_1.default(user).save().then(ok => {
@@ -76,6 +76,73 @@ class UserController {
                         res.json({ message: "Neuspešno registrovanje." });
                     }
                 });
+            });
+        };
+        this.getUser = (req, res) => {
+            let username = req.body.username;
+            user_1.default.findOne({ username }).then(user => {
+                res.json(user);
+            }).catch(err => {
+                console.log(err);
+            });
+        };
+        this.updateUser = (req, res) => {
+            console.log('>>> updateUser pozvan!');
+            console.log(req.body);
+            console.log(req.file);
+            user_1.default.updateOne({ username: req.body.username }, {
+                $set: {
+                    firstname: req.body.firstname,
+                    lastname: req.body.lastname,
+                    address: req.body.address,
+                    phone: req.body.phone,
+                    email: req.body.email,
+                    creditCard: req.body.creditCard,
+                    profileImage: req.file ? req.file.filename : req.body.profileImage
+                }
+            })
+                .then(ok => {
+                res.json({ message: "Uspešno" });
+            })
+                .catch(err => {
+                console.log(err);
+                res.json({ message: "Greška prilikom ažuriranja" });
+            });
+        };
+        this.changePass = (req, res) => {
+            const username = req.body.username;
+            const oldPassword = req.body.oldPassword;
+            const newPassword = req.body.newPassword;
+            console.log("USAO U UPDATE");
+            user_1.default.findOne({ username }).then((user) => {
+                if (!user) {
+                    console.log("Korisnik nije pronadjen");
+                    return res.json({ message: "Korisnik nije pronađen" });
+                }
+                bcrypt_1.default.compare(oldPassword, user.password).then((isMatch) => {
+                    if (!isMatch) {
+                        console.log("Nije tacna stara");
+                        return res.json({ message: "Stara lozinka nije tačna" });
+                    }
+                    bcrypt_1.default.hash(newPassword, 10).then((hashed) => {
+                        user_1.default.updateOne({ username }, { $set: { password: hashed } }).then(() => {
+                            console.log("Uspesnoo");
+                            return res.json({ message: "Lozinka uspešno promenjena" });
+                        }).catch((err) => {
+                            console.error("Greška prilikom ažuriranja lozinke:", err);
+                            return res.json({ message: "Greška pri ažuriranju lozinke" });
+                        });
+                    }).catch((err) => {
+                        console.error("Greška prilikom heširanja:", err);
+                        return res.status(500).json({ message: "Greška pri heširanju lozinke" });
+                    });
+                }).catch((err) => {
+                    console.error("Greška prilikom poređenja lozinke:", err);
+                    return res.status(500).json({ message: "Greška pri proveri lozinke" });
+                });
+            }).catch((err) => {
+                console.error("Greška pri pronalaženju korisnika:", err);
+                return res.status(500).json({ message: "Greška na serveru" });
             });
         };
     }
