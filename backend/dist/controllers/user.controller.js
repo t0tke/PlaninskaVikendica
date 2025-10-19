@@ -113,7 +113,6 @@ class UserController {
             const username = req.body.username;
             const oldPassword = req.body.oldPassword;
             const newPassword = req.body.newPassword;
-            console.log("USAO U UPDATE");
             user_1.default.findOne({ username }).then((user) => {
                 if (!user) {
                     console.log("Korisnik nije pronadjen");

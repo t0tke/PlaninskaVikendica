@@ -1,0 +1,136 @@
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-light text-dark border-bottom">
+            <h4 class="mb-0">Dodavanje nove vikendice</h4>
+          </div>
+          <div class="card-body">
+            <form class="needs-validation" #vikendicaForm="ngForm" novalidate (ngSubmit)="dodajVikendicu()" enctype="multipart/form-data">
+
+
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Osnovni podaci</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Naziv vikendice</label>
+                    <input type="text" class="form-control" [(ngModel)]="vikendica.naziv" name="naziv" required>
+                    <div class="invalid-feedback">Unesite naziv vikendice</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Mesto</label>
+                    <input type="text" class="form-control" [(ngModel)]="vikendica.mesto" name="mesto" required>
+                    <div class="invalid-feedback">Unesite mesto vikendice</div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Opis i usluge</h5>
+                <textarea class="form-control" [(ngModel)]="vikendica.opis" name="opis" rows="3"
+                  placeholder="Unesite kratak opis ili usluge koje vikendica nudi..." required></textarea>
+                <div class="invalid-feedback">Unesite opis vikendice</div>
+              </div>
+
+
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Cenovnik</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Cena noćenja (letnji period)</label>
+                    <div class="input-group">
+                      <span class="input-group-text">€</span>
+                      <input type="number" class="form-control" [(ngModel)]="vikendica.cenovnik.letnjiPeriod" name="cenaLetnja" required min="1">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Cena noćenja (zimski period)</label>
+                    <div class="input-group">
+                      <span class="input-group-text">€</span>
+                      <input type="number" class="form-control" [(ngModel)]="vikendica.cenovnik.zimskiPeriod" name="cenaZimska" required min="1">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Kontakt i lokacija</h5>
+                <div class="row g-3 align-items-center">
+                  <div class="col-md-6">
+                    <label class="form-label">Telefon</label>
+                    <input type="text" class="form-control" pattern="^\+3816\d{7,8}$" placeholder="+381677071321" [(ngModel)]="vikendica.telefon" name="telefon" required>
+                    <div class="invalid-feedback">Unesite kontakt telefon</div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">X koordinata (Latitude)</label>
+                    <div class="input-group">
+                      <span class="input-group-text">📍</span>
+                      <input type="number" class="form-control" [(ngModel)]="vikendica.koordinate.lat" name="lat" step="any" required>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">Y koordinata (Longitude)</label>
+                    <div class="input-group">
+                      <span class="input-group-text">📍</span>
+                      <input type="number" class="form-control" [(ngModel)]="vikendica.koordinate.lng" name="lng" step="any" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIKE -->
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Fotografije vikendice</h5>
+                <label class="form-label">Dodaj slike (do 10, JPG/PNG)</label>
+                <input type="file" class="form-control" #slikeInput (change)="onFileChange($event)" multiple accept=".jpg,.jpeg,.png" required>
+                <div class="invalid-feedback">Dodajte najmanje jednu sliku</div>
+
+                @if (previewSlike.length > 0) {
+                  <div class="row g-2 mt-3">
+                    @for (p of previewSlike; track $index) {
+                      <div class="col-md-3">
+                        <img [src]="p" class="img-thumbnail w-100" style="height: 150px; object-fit: cover;">
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="mb-4">
+                <h5 class="border-bottom pb-2">Učitaj JSON (opciono)</h5>
+                <input type="file" class="form-control" (change)="onJsonUpload($event)"  #jsonInput accept=".json">
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" [disabled]="!vikendicaForm.valid || slike.length === 0" class="btn btn-primary">
+                  Dodaj
+                </button>
+                <button type="reset" (click)="resetForm()" class="btn btn-light border">Poništi unos</button>
+              </div>
+
+              @if (message) {
+            <div class="mt-3">
+                <div
+                class="alert text-center"
+                [ngClass]="{
+                    'alert-success': message === 'Uspešno kreirana vikendica',
+                    'alert-danger': message !== 'Uspešno kreirana vikendica'
+                }"
+                #mess
+                role="alert"
+                >
+                {{ message }}
+                </div>
+            </div>
+            }
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>

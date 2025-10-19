@@ -9,6 +9,6 @@ export class User {
   email: string = "";
   profileImage: string=""
   creditCard: string = "";
-  type: "turista" | "vlasnik" | "admin" | "" = "";  
+  type: "turista" | "vlasnik" | "admin" | "guest" | ""= "";  
   active: boolean = false;
 }

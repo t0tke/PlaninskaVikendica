@@ -1,9 +1,6 @@
 import express from 'express'
 import UserM from '../models/user'
 import bcrypt from 'bcrypt'
-import { Request, Response } from 'express-serve-static-core';
-import { ParsedQs } from 'qs';
-import user from '../models/user';
 
 const saltRounds = 10;
 
@@ -128,8 +125,6 @@ export class UserController{
         const username = req.body.username;
         const oldPassword = req.body.oldPassword;
         const newPassword = req.body.newPassword;
-
-        console.log("USAO U UPDATE")
         
         UserM.findOne({ username }).then((user) => {
             if (!user) {

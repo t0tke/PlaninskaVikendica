@@ -13,10 +13,10 @@ import { AuthService } from '../services/auth.service';
 export class NavbarComponent implements OnInit, OnDestroy {
   typeLogged: 'guest' | 'turista' | 'vlasnik' | 'admin' = 'guest';
   profileImage: string = '';
-  private sub!: Subscription;
-  private router=inject(Router)
+  sub!: Subscription;
 
-  constructor(private auth: AuthService) {}
+  private router=inject(Router);
+  private auth=inject(AuthService)
 
   ngOnInit() {
     this.sub = this.auth.typeLogged$.subscribe(t => this.typeLogged = t);
@@ -27,12 +27,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.sub.unsubscribe();
   }
 
-
   logout() {
-    localStorage.clear();
-    this.auth.updateUser('guest', '');
-    this.router.navigate(["/"])
-
+    this.auth.logout();
+    this.router.navigate(['/']);
   }
 
   getHomeRoute(){

@@ -49,14 +49,26 @@ export class LoginComponent {
       }
       else if (data.type == "turista" && data.active) {
         localStorage.setItem("loggedIn", JSON.stringify(data.username));
-        this.auth.updateUser('turista', data.profileImage);
-        this.router.navigate(["turista"]);
+        localStorage.setItem('user', JSON.stringify({
+          username: data.username,
+          type: data.type,
+          profileImage: data.profileImage
+        }));
+        this.router.navigate(["turista"]).then(() => {
+          this.auth.updateUser(data.type || 'guest', data.profileImage);
+        });
       }
 
       else if (data.type == "vlasnik" && data.active) {
         localStorage.setItem("loggedIn", JSON.stringify(data.username));
-        this.auth.updateUser('vlasnik', data.profileImage);
-        this.router.navigate(["vlasnik"]);
+        localStorage.setItem('user', JSON.stringify({
+          username: data.username,
+          type: data.type,
+          profileImage: data.profileImage
+        }));
+        this.router.navigate(["vlasnik"]).then(() => {
+          this.auth.updateUser(data.type || 'guest', data.profileImage);
+        });
       }
       else{
         this.message="Niste aktivirani"
