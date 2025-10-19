@@ -50,24 +50,6 @@
       <!-- Desna strana -->
       <div class="d-flex align-items-center">
 
-         @if(typeLogged=='guest' || typeLogged=='turista'){
-          <div class="dropdown me-3">
-            <a href="#" class="nav-link px-2" id="searchDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-search" style="font-size: 1.3rem;"></i>
-            </a>
-
-            <!-- Dropdown sadržaj -->
-            <div class="dropdown-menu dropdown-menu-end p-3 shadow" style="min-width: 250px;">
-              <form class="d-flex flex-column gap-2">
-                <input type="text" class="form-control" placeholder="Naziv vikendice">
-                <input type="text" class="form-control" placeholder="Mesto">
-                <button class="btn btn-success w-100 mt-1" type="submit">Pretraži</button>
-              </form>
-            </div>
-          </div>
-        }
-
         <!-- 👤 AVATAR DROPDOWN -->
         <div class="dropdown">
           <a href="#" class="d-flex align-items-center text-decoration-none" id="avatarDropdown"

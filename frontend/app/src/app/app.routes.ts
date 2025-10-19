@@ -7,6 +7,7 @@ import { AdminComponent } from './admin/admin.component';
 import { GuestComponent } from './guest/guest.component';
 import { ProfileComponent } from './profile/profile.component';
 import { VikendiceGridComponent } from './vikendice-grid/vikendice-grid.component';
+import { CreateVikendicaComponent } from './vlasnik/create-vikendica/create-vikendica.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
@@ -16,5 +17,6 @@ export const routes: Routes = [
     {path: "loginAdmin", component: LoginAdminComponent},
     {path: "login",component:LoginComponent},
     {path: "profile", component:ProfileComponent},
-    {path:  "vlasnik/mojeVikendice",component:VikendiceGridComponent}
+    {path:  "vlasnik/mojeVikendice",component:VikendiceGridComponent},
+    {path: "vlasnik/dodajVikendicu",component: CreateVikendicaComponent}
 ];

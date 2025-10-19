@@ -1,4 +1,5 @@
 export class Vikendica {
+  _id?: string;
   naziv: string = "";             
   mesto: string = "";             
   opis: string = "";              

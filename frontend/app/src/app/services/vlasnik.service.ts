@@ -17,11 +17,16 @@ export class VlasnikService {
     const data={
       username:username
     }
-    alert(JSON.stringify(data))
     return this.httpClient.post<Vikendica[]>("http://localhost:4000/vlasnik/getVikByVlasnik",data)
   }
 
   getAllVik() {
     return this.httpClient.get<Vikendica[]>("http://localhost:4000/vlasnik/getAllVik")
+  }
+
+  deleteVik(_id:String){
+    const data={_id:_id}
+    alert(JSON.stringify(data))
+    return this.httpClient.post<Message>("http://localhost:4000/vlasnik/deleteVik",data);
   }
 }

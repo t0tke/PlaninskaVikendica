@@ -8,3 +8,15 @@
 .card-img-top {
   object-fit: cover;
 }
+
+.pagination .page-link {
+  color: #198754; /* Bootstrap zelena */
+  border: none;
+  font-weight: 500;
+}
+.pagination .page-item.active .page-link {
+  background-color: #198754;
+  border-color: #198754;
+  color: white;
+  box-shadow: 0 0 6px rgba(25, 135, 84, 0.3);
+}
