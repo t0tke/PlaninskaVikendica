@@ -10,4 +10,5 @@ const vlasnikRouter = express_1.default.Router();
 vlasnikRouter.post('/createVik', upload_1.default.array('images', 10), (req, res) => new vlasnik_controller_1.VlasnikController().createVik(req, res));
 vlasnikRouter.route('/getVikByVlasnik').post((req, res) => new vlasnik_controller_1.VlasnikController().getVikByVlasnik(req, res));
 vlasnikRouter.route('/getAllVik').get((req, res) => new vlasnik_controller_1.VlasnikController().getAllVik(req, res));
+vlasnikRouter.route('/deleteVik').post((req, res) => new vlasnik_controller_1.VlasnikController().deleteVik(req, res));
 exports.default = vlasnikRouter;

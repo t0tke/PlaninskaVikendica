@@ -9,10 +9,11 @@ export class VlasnikController{
 
         const slike = req.files ? (req.files as Express.Multer.File[]) : [];
 
-        console.log('Primljeno', slike.length, 'slika.');
-        console.log(slike)
+        //console.log('Primljeno', slike.length, 'slika.');
+        //console.log(slike)
 
         const slikeNazivi=slike.map(f=>f.filename);
+
 
         
         let vikendica={
@@ -23,12 +24,11 @@ export class VlasnikController{
             telefon:req.body.telefon,
             koordinate:{lat:req.body.lat,lng:req.body.lng},
             vlasnik:req.body.vlasnik,
-            slike:slikeNazivi
+            galerijaSlika:slikeNazivi
         }
 
         new VikendicaM(vikendica).save().then(ok=>{
             res.json({message: "Uspešno kreirana vikendica"})
-            console.log("Uspesno kreiranje vikendice")
         }).catch(err=>{
             console.log("Bezuspesno kreiranje vikendice")
             res.json({message:"Greška prilikom kreiranja vikendice"})
@@ -41,7 +41,6 @@ export class VlasnikController{
 
         if(username){
             VikendicaM.find({vlasnik:username}).then(vikendice=>{
-                console.log(vikendice)
                 res.json(vikendice)
             }).catch(err=>{
                 console.log(err)
@@ -52,12 +51,23 @@ export class VlasnikController{
 
     getAllVik = (req:express.Request,res:express.Response) =>{
         VikendicaM.find({}).then(vikendice=>{
-                console.log(vikendice)
                 res.json(vikendice)
             }).catch(err=>{
                 console.log(err)
                 res.json([])
             })
+    }
+
+    deleteVik = (req:express.Request,res:express.Response) =>{
+        console.log("TU SAM")
+
+        let id=req.body._id;
+        VikendicaM.deleteOne({_id:id}).then(ok=>{
+            console.log("Uspešno obrisan");
+            res.json({message:"Uspešno obrisan"});
+        }).catch(err=>{
+            res.json({message:"Bezuspešno obrisan"})
+        })
     }
 
 }

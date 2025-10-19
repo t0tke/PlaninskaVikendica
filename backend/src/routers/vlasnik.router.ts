@@ -14,4 +14,6 @@ vlasnikRouter.route('/getVikByVlasnik').post((req,res)=>new VlasnikController().
 
 vlasnikRouter.route('/getAllVik').get((req,res)=>new VlasnikController().getAllVik(req,res));
 
+vlasnikRouter.route('/deleteVik').post((req,res)=>new VlasnikController().deleteVik(req,res));
+
 export default vlasnikRouter;
