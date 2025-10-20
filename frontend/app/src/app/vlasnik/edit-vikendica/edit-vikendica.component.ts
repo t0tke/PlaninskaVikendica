@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject, ViewChild } from '@angular/core';
 import { Vikendica } from '../../models/vikendica';
-import { VlasnikService } from '../../services/vlasnik.service';
+import { VikendicaService } from '../../services/vikendica.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -29,7 +29,7 @@ export class EditVikendicaComponent {
 
   vikendica=new Vikendica();
   jsonData: any = null;
-  private vlasnikService=inject(VlasnikService)
+  private vikendicaService=inject(VikendicaService)
   private activatedRouter=inject(ActivatedRoute)
   private router=inject(Router)
   message:String=""
@@ -100,7 +100,7 @@ export class EditVikendicaComponent {
       formData.append('noveSlike', file);
     }
 
-    this.vlasnikService.azurirajVikendicu(formData).subscribe(data => {
+    this.vikendicaService.azurirajVikendicu(formData).subscribe(data => {
       this.message = data.message;
       alert(this.message)
       setTimeout(() => {
@@ -125,7 +125,7 @@ export class EditVikendicaComponent {
   }
 
   ucitajVikendicu(id: string) {
-    this.vlasnikService.getVikById(id).subscribe(data => {
+    this.vikendicaService.getVikById(id).subscribe(data => {
       this.vikendica = data;
     });
   }

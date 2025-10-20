@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { User } from '../models/user';
 import { FormsModule } from '@angular/forms';
-import { ProfileService } from '../services/profile.service';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
+import { UserService } from '../services/user.service';
 declare var bootstrap: any;
 
 @Component({
@@ -23,7 +23,7 @@ export class ProfileComponent implements OnInit, AfterViewInit{
       let x=localStorage.getItem("loggedIn");
       if(x!=null) this.username=JSON.parse(x);
 
-      this.profileService.getUser(this.username).subscribe(data=>{
+      this.userService.getUser(this.username).subscribe(data=>{
         this.loggedIn=data
         this.firstname=this.loggedIn.firstname
         this.lastname=this.loggedIn.lastname
@@ -59,7 +59,7 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   email:string=""
   phone:string=""
   creditCard:string=""
-  private profileService=inject(ProfileService)
+  private userService=inject(UserService)
   private auth=inject(AuthService)
 
   private scrollToMessage() {
@@ -118,7 +118,7 @@ export class ProfileComponent implements OnInit, AfterViewInit{
       formData.append('profileImage', this.profileImage);
     }
 
-    this.profileService.updateUser(formData).subscribe(data => {
+    this.userService.updateUser(formData).subscribe(data => {
       this.message = data.message;
       if(data.message=="Uspešno"){
         if (this.fileInput) {
@@ -150,7 +150,7 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   
 
   changePassword() {
-  this.profileService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
+  this.userService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
     this.messagePass=data.message;
 
     if (data.message.includes("uspešno")) {

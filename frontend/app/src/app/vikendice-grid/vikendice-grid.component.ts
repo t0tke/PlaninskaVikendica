@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { User } from '../models/user';
 import { Vikendica } from '../models/vikendica';
 import { AuthService } from '../services/auth.service';
-import { VlasnikService } from '../services/vlasnik.service';
+import { VikendicaService } from '../services/vikendica.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../services/user.service';
@@ -35,6 +35,8 @@ export class VikendiceGridComponent implements OnInit{
 
       case 'guest':
         this.ucitajSveVikendice();
+        this.userService.getNumRegTurists().subscribe(data=>this.ukupnoTurista=data)
+        this.userService.getNumRegOwners().subscribe(data=>this.ukupnoVlasnika=data)
         break;
     }
   }
@@ -43,11 +45,18 @@ export class VikendiceGridComponent implements OnInit{
   vikendice: Vikendica[] = [];
   message=""
   private auth=inject(AuthService)
-  private vlasnikService=inject(VlasnikService)
+  private vikendicaService=inject(VikendicaService)
   private router = inject(Router);
   private userService=inject(UserService)
   filterNaziv=""
   filterMesto=""
+  ukupnoTurista=0
+  ukupnoVikendica=0
+  ukupnoVlasnika=0
+  rezervacije24h=0
+  rezervacije7dana=0
+  rezervacije30dana=0
+
 
   dodajNovu(){
     this.router.navigate(["vlasnik/dodajVikendicu"])
@@ -78,7 +87,7 @@ export class VikendiceGridComponent implements OnInit{
 
   obrisi(v:Vikendica){
     if(v._id){
-      this.vlasnikService.deleteVik(v._id).subscribe(data=>{
+      this.vikendicaService.deleteVik(v._id).subscribe(data=>{
       this.message=data.message
       this.ngOnInit()
     })
@@ -86,14 +95,15 @@ export class VikendiceGridComponent implements OnInit{
   }
 
   ucitajSveVikendice() {
-    this.vlasnikService.getAllVik().subscribe(data => {
+    this.vikendicaService.getAllVik().subscribe(data => {
       this.vikendice = data;
       this.azurirajPaginaciju(); 
+      this.ukupnoVikendica=this.vikendice.length
     });
   }
 
   ucitajVikendiceVlasnika() {
-    this.vlasnikService.getVikByVlasnik(this.user.username).subscribe(data => {
+    this.vikendicaService.getVikByVlasnik(this.user.username).subscribe(data => {
       this.vikendice = data;
       this.azurirajPaginaciju();
     });
@@ -127,6 +137,10 @@ export class VikendiceGridComponent implements OnInit{
   odrediCenu(v:Vikendica):number{
     if((new Date).getMonth()+1>=4 && (new Date).getMonth()+1<=9) return v.cenovnik.letnjiPeriod
     else return v.cenovnik.zimskiPeriod
+  }
+
+  detalji(v:Vikendica){
+    this.router.navigate(["/turista/detalji", v._id]);
   }
 
 }

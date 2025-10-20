@@ -32,4 +32,37 @@ export class UserService {
     }
     return this.httpClient.post<Vikendica[]>("http://localhost:4000/users/search", data)
   }
+
+  getUser(username:String){
+    const data={
+      username:username
+    }
+    return this.httpClient.post<User>("http://localhost:4000/users/profile/getUser",data)
+  }
+
+  updateUser(user:FormData){
+    return this.httpClient.post<Message>(
+      'http://localhost:4000/users/profile/updateUser',
+      user
+    );
+  }
+
+  changePass(username: string, oldPassword: string, newPassword: string) {
+    const data={
+      username:username,
+      oldPassword:oldPassword,
+      newPassword:newPassword
+    }
+    return this.httpClient.post<Message>("http://localhost:4000/users/profile/changePass",data)
+  }
+
+  getNumRegTurists(){
+    return this.httpClient.get<number>("http://localhost:4000/users/guest/getNumRegTurists")
+  }
+
+  getNumRegOwners(){
+    return this.httpClient.get<number>("http://localhost:4000/users/guest/getNumRegOwners")
+  }
+
+
 }

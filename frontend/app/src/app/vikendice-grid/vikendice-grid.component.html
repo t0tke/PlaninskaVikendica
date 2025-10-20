@@ -1,4 +1,53 @@
 <div class="container-fluid px-lg-5 my-5" style="max-width: 1600px;">
+  @if(user.type!='vlasnik' && user.type!='turista'){
+    <section class="container-fluid px-lg-5 my-5" style="max-width: 1600px;">
+      <div class="row g-4 justify-content-center">
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ ukupnoTurista }}</h2>
+            <p class="text-secondary mb-0 small">Registrovanih turista</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ ukupnoVlasnika }}</h2>
+            <p class="text-secondary mb-0 small">Registrovanih vlasnika</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ ukupnoVikendica }}</h2>
+            <p class="text-secondary mb-0 small">Ukupno vikendica</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ rezervacije24h }}</h2>
+            <p class="text-secondary mb-0 small">Rezervacije (24h)</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ rezervacije7dana }}</h2>
+            <p class="text-secondary mb-0 small">Rezervacije (7 dana)</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-2 stat-box">
+          <div class="stat-inner text-center p-4 rounded-4 shadow-sm bg-white">
+            <h2 class="fw-bold text-success">{{ rezervacije30dana }}</h2>
+            <p class="text-secondary mb-0 small">Rezervacije (30 dana)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  }
+
     @if (user.type === 'vlasnik') {
     <div class="d-flex justify-content-end mb-4 me-lg-4">
         <button class="btn btn-success fw-semibold px-4 py-2" (click)="dodajNovu()">
@@ -77,10 +126,6 @@
               <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ v.mesto }}
             </p>
 
-            <p class="text-secondary small flex-grow-1 mb-3 fs-6">
-              Luksuzna drvena kuća sa pogledom na planinu, idealna za porodice i parove.
-            </p>
-
             @if(user.type=='turista'){
                 <div class="mb-3">
                 <span class="text-warning fs-5">
@@ -106,8 +151,8 @@
               <!-- 🔹 TURISTA / GOST -->
               @if (user.type === 'turista') {
                 <a
-                  href="/vikendica/{{ v._id }}"
                   class="btn btn-outline-success btn-sm px-4 py-2 fw-semibold"
+                  (click)="detalji(v)"
                 >
                   Detalji
                 </a>

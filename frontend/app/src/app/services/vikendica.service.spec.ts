@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ProfileService } from './profile.service';
+import { VikendicaService } from './vikendica.service';
 
-describe('ProfileService', () => {
-  let service: ProfileService;
+describe('VikendicaService', () => {
+  let service: VikendicaService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ProfileService);
+    service = TestBed.inject(VikendicaService);
   });
 
   it('should be created', () => {

@@ -1,0 +1,56 @@
+<section class="vikendica-detalji position-relative">
+
+  <!-- Hero galerija (full width) -->
+  <div id="vikendicaCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      @for (img of vikendica.galerijaSlika; track $index) {
+        <div class="carousel-item" [class.active]="$index === 0">
+          <img [src]="'http://localhost:4000/uploads/' + img"
+               class="d-block w-100 slideshow-img"
+               alt="Slika vikendice">
+        </div>
+      }
+    </div>
+
+    <!-- Navigacija kroz slike -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#vikendicaCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#vikendicaCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Tekstualni opis (ulazi u slike) -->
+  <div class="detalji-card container text-center p-5 shadow rounded-4 bg-white position-relative">
+    <h2 class="fw-bold text-success mb-1">{{ vikendica.naziv }}</h2>
+    <p class="text-muted mb-4 fs-5">📍 {{ vikendica.mesto }}</p>
+
+    <p class="opis text-secondary mb-5">
+      {{ vikendica.opis }}
+    </p>
+
+    <div class="row text-center mb-4 justify-content-center">
+      <div class="col-md-5 mb-3">
+        <h5 class="text-uppercase text-success mb-2">Cenovnik</h5>
+        <p><strong>Letnji period:</strong> {{ vikendica.cenovnik.letnjiPeriod }} € / noć</p>
+        <p><strong>Zimski period:</strong> {{ vikendica.cenovnik.zimskiPeriod }} € / noć</p>
+      </div>
+
+      <div class="col-md-5 mb-3">
+        <h5 class="text-uppercase text-success mb-2">Kontakt</h5>
+        <p><strong>Telefon:</strong> {{ vikendica.telefon }}</p>
+      </div>
+    </div>
+
+    <button class="btn rezervisi-btn px-5 py-2 fw-semibold text-uppercase">
+      Rezerviši
+    </button>
+
+    <div class="map-container my-5">
+    <h4 class="text-success fw-semibold text-center mb-3">Lokacija</h4>
+    <div id="map" class="map shadow rounded-4"></div>
+    </div>
+  </div>
+
+</section>

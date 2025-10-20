@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { Vikendica } from '../../models/vikendica';
 import { FormsModule } from '@angular/forms';
-import { VlasnikService } from '../../services/vlasnik.service';
+import { VikendicaService } from '../../services/vikendica.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -24,7 +24,7 @@ export class CreateVikendicaComponent implements OnInit{
 
   vikendica=new Vikendica();
   jsonData: any = null;
-  private vlasnikService=inject(VlasnikService)
+  private vikendicaService=inject(VikendicaService)
   message:String=""
 
   slike: File[] = [];
@@ -89,7 +89,7 @@ export class CreateVikendicaComponent implements OnInit{
       formData.append('images', file);
     }
     
-    this.vlasnikService.dodajVikendicu(formData).subscribe(data=>{
+    this.vikendicaService.dodajVikendicu(formData).subscribe(data=>{
       this.resetForm()
       this.message=data.message
       setTimeout(()=>{

@@ -20,3 +20,44 @@
   color: white;
   box-shadow: 0 0 6px rgba(25, 135, 84, 0.3);
 }
+
+/* Statističke kartice */
+.stat-box {
+  flex: 1 1 180px;
+  min-width: 200px;
+  max-width: 240px;
+}
+
+.stat-inner {
+  transition: all 0.25s ease-in-out;
+  border: 1px solid #e9ecef;
+}
+
+.stat-inner:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.08);
+  border-color: #cde8d6;
+}
+
+.stat-inner h2 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.text-success {
+  color: #00A86B !important; /* ista zelena kao na karticama */
+}
+
+.text-secondary {
+  color: #6c757d !important;
+}
+
+/* Mali padding za mobilne */
+@media (max-width: 576px) {
+  .stat-inner {
+    padding: 1.25rem;
+  }
+  .stat-inner h2 {
+    font-size: 1.5rem;
+  }
+}
