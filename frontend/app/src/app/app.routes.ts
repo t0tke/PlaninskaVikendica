@@ -8,6 +8,7 @@ import { GuestComponent } from './guest/guest.component';
 import { ProfileComponent } from './profile/profile.component';
 import { VikendiceGridComponent } from './vikendice-grid/vikendice-grid.component';
 import { CreateVikendicaComponent } from './vlasnik/create-vikendica/create-vikendica.component';
+import { EditVikendicaComponent } from './vlasnik/edit-vikendica/edit-vikendica.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
@@ -18,5 +19,6 @@ export const routes: Routes = [
     {path: "login",component:LoginComponent},
     {path: "profile", component:ProfileComponent},
     {path:  "vlasnik/mojeVikendice",component:VikendiceGridComponent},
-    {path: "vlasnik/dodajVikendicu",component: CreateVikendicaComponent}
+    {path: "vlasnik/dodajVikendicu",component: CreateVikendicaComponent},
+    {path: 'vlasnik/urediVikendicu/:id',component: EditVikendicaComponent}
 ];

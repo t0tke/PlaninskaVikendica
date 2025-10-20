@@ -32,7 +32,6 @@ export class ProfileService {
       oldPassword:oldPassword,
       newPassword:newPassword
     }
-    alert(JSON.stringify(data))
     return this.httpClient.post<Message>("http://localhost:4000/users/profile/changePass",data)
   }
 }

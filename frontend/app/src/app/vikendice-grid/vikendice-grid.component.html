@@ -94,38 +94,45 @@
                 </div>
             }
 
-            <div class="d-flex justify-content-between align-items-center mt-auto">
-                <span class="fw-bold text-success fs-5">{{ odrediCenu(v) }} €/noć</span>
+            <div
+              class="d-flex align-items-center mt-auto"
+              [ngClass]="{
+                'justify-content-between': user.type !== 'guest',
+                'justify-content-center': user.type === 'guest'
+              }"
+            >
+              <span class="fw-bold text-success fs-5">{{ odrediCenu(v) }} €/noć</span>
 
-                <!-- 🔹 TURISTA / GOST -->
-                @if (user.type === 'turista' || user.type === 'guest') {
-                    <a
-                    href="/vikendica/{{ v._id }}"
-                    class="btn btn-outline-success btn-sm px-4 py-2 fw-semibold"
-                    >
-                    Detalji
-                    </a>
-                }
+              <!-- 🔹 TURISTA / GOST -->
+              @if (user.type === 'turista') {
+                <a
+                  href="/vikendica/{{ v._id }}"
+                  class="btn btn-outline-success btn-sm px-4 py-2 fw-semibold"
+                >
+                  Detalji
+                </a>
+              }
 
-                <!-- 🔹 VLASNIK -->
-                @else {
-                    <div class="d-flex gap-2">
-                    <button
-                        class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold"
-                        (click)="uredi(v)"
-                    >
-                        <i class="bi bi-pencil-square"></i> Uredi
-                    </button>
+              <!-- 🔹 VLASNIK -->
+              @if (user.type === 'vlasnik') {
+                <div class="d-flex gap-2">
+                  <button
+                    class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold"
+                    (click)="uredi(v)"
+                  >
+                    <i class="bi bi-pencil-square"></i> Uredi
+                  </button>
 
-                    <button
-                        class="btn btn-outline-danger btn-sm px-3 py-2 fw-semibold"
-                        (click)="obrisi(v)"
-                    >
-                        <i class="bi bi-trash"></i> Obriši
-                    </button>
-                    </div>
-                }
+                  <button
+                    class="btn btn-outline-danger btn-sm px-3 py-2 fw-semibold"
+                    (click)="obrisi(v)"
+                  >
+                    <i class="bi bi-trash"></i> Obriši
+                  </button>
                 </div>
+              }
+            </div>
+
           </div>
         </div>
       </div>

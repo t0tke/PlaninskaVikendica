@@ -29,4 +29,17 @@ export class VlasnikService {
     alert(JSON.stringify(data))
     return this.httpClient.post<Message>("http://localhost:4000/vlasnik/deleteVik",data);
   }
+
+  getVikById(id: string) {
+    const data={
+      _id:id
+    }
+    return this.httpClient.post<Vikendica>("http://localhost:4000/vlasnik/getVikById",data)
+  }
+
+  azurirajVikendicu(formData: FormData) {
+    return this.httpClient.post<Message>("http://localhost:4000/vlasnik/updateVik", formData)
+  }
+
+  
 }

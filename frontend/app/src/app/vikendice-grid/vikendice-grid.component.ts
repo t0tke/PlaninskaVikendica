@@ -5,11 +5,13 @@ import { AuthService } from '../services/auth.service';
 import { VlasnikService } from '../services/vlasnik.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { UserService } from '../services/user.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-vikendice-grid',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule,CommonModule],
   templateUrl: './vikendice-grid.component.html',
   styleUrl: './vikendice-grid.component.css'
 })
@@ -43,6 +45,7 @@ export class VikendiceGridComponent implements OnInit{
   private auth=inject(AuthService)
   private vlasnikService=inject(VlasnikService)
   private router = inject(Router);
+  private userService=inject(UserService)
   filterNaziv=""
   filterMesto=""
 
@@ -51,15 +54,26 @@ export class VikendiceGridComponent implements OnInit{
   }
 
   pretrazi(){
-
+    this.userService.pretrazi(this.filterMesto,this.filterNaziv).subscribe(data=>{
+      this.vikendice=data
+    })
   }
 
-  sortiraj(str:String,bool:Boolean){
+  sortiraj(polje: 'naziv' | 'mesto', rastuce: boolean) {
+    this.vikendice.sort((a, b) => {
+      const valA = a[polje].toLowerCase();
+      const valB = b[polje].toLowerCase();
 
+      if (valA < valB) return rastuce ? -1 : 1;
+      if (valA > valB) return rastuce ? 1 : -1;
+      return 0;
+    });
+
+    this.vikendice = [...this.vikendice];
   }
 
   uredi(v:Vikendica){
-
+    this.router.navigate(["/vlasnik/urediVikendicu", v._id]);
   }
 
   obrisi(v:Vikendica){
