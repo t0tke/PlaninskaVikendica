@@ -4,7 +4,7 @@ import { ParamsDictionary, Request, Response } from 'express-serve-static-core';
 import { ParsedQs } from 'qs';
 import fs from 'fs';
 
-export class VlasnikController{
+export class VikendicaController{
     
     createVik=(req:express.Request,res:express.Response)=>{
 
@@ -53,11 +53,12 @@ export class VlasnikController{
     getVikById = (req:express.Request,res:express.Response) =>{
 
         let id=req.body._id;
-        //console.log(id)
+        console.log(id)
 
         if(id){
-            VikendicaM.findOne({_id:id}).then(vikendice=>{
-                res.json(vikendice)
+            VikendicaM.findOne({_id:id}).then(vikendica=>{
+                console.log(vikendica)
+                res.json(vikendica)
             }).catch(err=>{
                 console.log(err)
                 res.json([])

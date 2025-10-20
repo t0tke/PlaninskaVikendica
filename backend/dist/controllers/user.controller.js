@@ -158,6 +158,24 @@ class UserController {
                 res.json([]);
             });
         };
+        this.getNumRegTurists = (req, res) => {
+            user_1.default.find({ type: 'turista', active: true }).then(array => {
+                console.log(array.length);
+                res.json(array.length);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
+        this.getNumRegOwners = (req, res) => {
+            user_1.default.find({ type: 'vlasnik', active: true }).then(array => {
+                console.log(array.length);
+                res.json(array.length);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
     }
 }
 exports.UserController = UserController;

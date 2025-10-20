@@ -33,4 +33,13 @@ userRouter.route('/search').post(
     (req,res)=>new UserController().search(req,res)
 )
 
+
+userRouter.route('/guest/getNumRegTurists').get(
+    (req,res)=>new UserController().getNumRegTurists(req,res)
+)
+
+userRouter.route('/guest/getNumRegOwners').get(
+    (req,res)=>new UserController().getNumRegTurists(req,res)
+)
+
 export default userRouter;

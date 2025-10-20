@@ -182,5 +182,23 @@ export class UserController{
         
     }
 
+    getNumRegTurists=(req:express.Request,res:express.Response)=>{
+        UserM.find({type: 'turista', active: true}).then(array=>{
+            res.json(array.length)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
+    getNumRegOwners=(req:express.Request,res:express.Response)=>{
+        UserM.find({type: 'vlasnik', active: true}).then(array=>{
+            res.json(array.length)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
 
 }
