@@ -1,6 +1,8 @@
 import express from 'express'
 import UserM from '../models/user'
 import bcrypt from 'bcrypt'
+import VikendicaM from '../models/vikendica'
+
 
 const saltRounds = 10;
 
@@ -158,7 +160,27 @@ export class UserController{
                 console.error("Greška pri pronalaženju korisnika:", err);
                 return res.status(500).json({ message: "Greška na serveru" });
             });
-    };
+    }
+
+    search = (req:express.Request,res:express.Response) =>{
+        
+        let filter: any = {};
+        if (req.body.filterMesto && req.body.filterMesto.trim() !== '') {
+            filter.mesto = { $regex: req.body.filterMesto, $options: 'i' }; // 🔍 contains + ignore case
+        }
+
+        if (req.body.filterNaziv && req.body.filterNaziv.trim() !== '') {
+            filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' }; // 🔍 contains + ignore case
+        }
+        
+        VikendicaM.find(filter).then(
+            vikendice => res.json(vikendice)
+        ).catch(err => {
+            console.log(err);
+            res.json([]);
+        });
+        
+    }
 
 
 }

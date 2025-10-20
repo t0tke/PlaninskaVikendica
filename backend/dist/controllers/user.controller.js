@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserController = void 0;
 const user_1 = __importDefault(require("../models/user"));
 const bcrypt_1 = __importDefault(require("bcrypt"));
+const vikendica_1 = __importDefault(require("../models/vikendica"));
 const saltRounds = 10;
 class UserController {
     constructor() {
@@ -142,6 +143,19 @@ class UserController {
             }).catch((err) => {
                 console.error("Greška pri pronalaženju korisnika:", err);
                 return res.status(500).json({ message: "Greška na serveru" });
+            });
+        };
+        this.search = (req, res) => {
+            let filter = {};
+            if (req.body.filterMesto && req.body.filterMesto.trim() !== '') {
+                filter.mesto = { $regex: req.body.filterMesto, $options: 'i' }; // 🔍 contains + ignore case
+            }
+            if (req.body.filterNaziv && req.body.filterNaziv.trim() !== '') {
+                filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' }; // 🔍 contains + ignore case
+            }
+            vikendica_1.default.find(filter).then(vikendice => res.json(vikendice)).catch(err => {
+                console.log(err);
+                res.json([]);
             });
         };
     }

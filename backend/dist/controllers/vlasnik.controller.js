@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VlasnikController = void 0;
 const vikendica_1 = __importDefault(require("../models/vikendica"));
+const fs_1 = __importDefault(require("fs"));
 class VlasnikController {
     constructor() {
         this.createVik = (req, res) => {
@@ -40,6 +41,18 @@ class VlasnikController {
                 });
             }
         };
+        this.getVikById = (req, res) => {
+            let id = req.body._id;
+            //console.log(id)
+            if (id) {
+                vikendica_1.default.findOne({ _id: id }).then(vikendice => {
+                    res.json(vikendice);
+                }).catch(err => {
+                    console.log(err);
+                    res.json([]);
+                });
+            }
+        };
         this.getAllVik = (req, res) => {
             vikendica_1.default.find({}).then(vikendice => {
                 res.json(vikendice);
@@ -56,6 +69,66 @@ class VlasnikController {
                 res.json({ message: "Uspešno obrisan" });
             }).catch(err => {
                 res.json({ message: "Bezuspešno obrisan" });
+            });
+        };
+        this.updateVik = (req, res) => {
+            console.log('BODY:', req.body);
+            console.log('FILES:', req.files);
+            let obrisaneSlike = req.body.obrisaneSlike;
+            let _id = req.body._id;
+            let obrisane = [];
+            try {
+                obrisane = JSON.parse(obrisaneSlike || '[]');
+            }
+            catch (e) {
+                console.log('obrisaneSlike nije validan JSON');
+            }
+            const files = req.files;
+            const noveSlike = files.map((f) => f.filename);
+            // 🔹 Pronađi vikendicu po vlasniku i nazivu
+            vikendica_1.default.findOne({ _id: _id })
+                .then(vik => {
+                if (!vik) {
+                    res.json({ message: 'Vikendica nije pronađena.' });
+                    return;
+                }
+                vik.naziv = req.body.naziv;
+                vik.mesto = req.body.mesto;
+                vik.opis = req.body.opis;
+                if (vik.cenovnik) {
+                    vik.cenovnik.letnjiPeriod = Number(req.body.cenaLetnja);
+                    vik.cenovnik.zimskiPeriod = Number(req.body.cenaZimska);
+                }
+                vik.telefon = req.body.telefon;
+                vik.koordinate = { lat: Number(req.body.lat), lng: Number(req.body.lng) };
+                // 🔹 Obrisi slike koje su označene za brisanje
+                if (obrisane.length > 0) {
+                    vik.galerijaSlika = vik.galerijaSlika.filter(s => !obrisane.includes(s));
+                    obrisane.forEach(s => {
+                        fs_1.default.unlink(`./uploads/${s}`, err => {
+                            if (err)
+                                console.log('Greška pri brisanju slike:', s);
+                        });
+                    });
+                }
+                // 🔹 Dodaj nove slike
+                if (noveSlike.length > 0) {
+                    vik.galerijaSlika.push(...noveSlike);
+                }
+                // 🔹 Sačuvaj izmene
+                vik.save()
+                    .then(() => {
+                    console.log('Vikendica uspešno ažurirana');
+                    res.json({ message: 'Vikendica uspešno ažurirana' });
+                })
+                    .catch(err => {
+                    console.log(err);
+                    res.json({ message: 'Greška pri čuvanju vikendice' });
+                });
+            })
+                .catch(err => {
+                console.log(err);
+                res.json({ message: 'Greška pri pronalaženju vikendice' });
             });
         };
     }

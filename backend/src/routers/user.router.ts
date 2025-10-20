@@ -28,4 +28,9 @@ userRouter.route('/profile/changePass').post(
     (req,res)=>new UserController().changePass(req,res)
 )
 
+
+userRouter.route('/search').post(
+    (req,res)=>new UserController().search(req,res)
+)
+
 export default userRouter;
