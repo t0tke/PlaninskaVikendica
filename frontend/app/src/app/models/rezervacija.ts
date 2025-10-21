@@ -1,24 +1,21 @@
 export class Rezervacija {
   _id?: string;
-  vikendica: string = "";
-  turista: string = "";
-  vlasnik: string = "";
+  vikendica: string = "";     
+  turista: string = "";       
+  vlasnik: string = "";       
 
-  datumPocetka: Date = new Date();
-  datumKraja: Date = new Date();
+  start: Date = new Date();  
+  end: Date = new Date();     
+  odrasli: number = 1;
+  deca: number = 0;
+  opis: string = "";
 
-  brojOdraslih: number = 0;
-  brojDece: number = 0;
+  status: "naCekanju" | "prihvacena" | "odbijena" | "otkazana" = "naCekanju";
+  odbijenica?: string;
 
-  ukupnaCena: number = 0;
-  brojKartice: string = "";
-  dodatniZahtevi: string = "";
+  ocena?: number;
+  komentar?: string;
+  ukupnaCena?: number;
 
-  status: "naCekanju" | "prihvacena" | "odbijena" | "zavrsena" | "otkazana" = "naCekanju";
-
-  komentarVlasnika?: string;
-  komentarTuriste?: string;
-  ocenaTuriste?: number;
-
-  datumRezervacije: Date = new Date();
+  datumKreiranja: Date = new Date();
 }

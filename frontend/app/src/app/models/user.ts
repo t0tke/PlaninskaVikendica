@@ -11,4 +11,5 @@ export class User {
   creditCard: string = "";
   type: "turista" | "vlasnik" | "admin" | "guest" | ""= "";  
   active: boolean = false;
+  deactivated:boolean=false;
 }

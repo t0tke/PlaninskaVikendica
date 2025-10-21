@@ -3,6 +3,8 @@ import { ActivatedRoute } from '@angular/router';
 import { Vikendica } from '../../models/vikendica';
 import { VikendicaService } from '../../services/vikendica.service';
 import * as L from 'leaflet';
+import { BookingFormComponent } from '../booking-form/booking-form.component';
+import { CommonModule } from '@angular/common';
   
 
 const DefaultIcon = L.icon({
@@ -19,7 +21,7 @@ const DefaultIcon = L.icon({
 @Component({
   selector: 'app-detalji-page',
   standalone: true,
-  imports: [],
+  imports: [BookingFormComponent,CommonModule],
   templateUrl: './detalji-page.component.html',
   styleUrl: './detalji-page.component.css'
 })
@@ -30,6 +32,7 @@ export class DetaljiPageComponent implements OnInit{
       this.vikendicaService.getVikById(id).subscribe(data=>{
         this.vikendica=data
         this.initMap()
+        this.showBooking=false
       })
     }
   }
@@ -37,6 +40,7 @@ export class DetaljiPageComponent implements OnInit{
   private activatedRouter=inject(ActivatedRoute)
   vikendica:Vikendica=new Vikendica()
   private vikendicaService=inject(VikendicaService)
+  showBooking=false
 
   initMap() {
     if (!this.vikendica.koordinate) return;

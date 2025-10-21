@@ -10,17 +10,25 @@ import { VikendiceGridComponent } from './vikendice-grid/vikendice-grid.componen
 import { CreateVikendicaComponent } from './vlasnik/create-vikendica/create-vikendica.component';
 import { EditVikendicaComponent } from './vlasnik/edit-vikendica/edit-vikendica.component';
 import { DetaljiPageComponent } from './turista/detalji-page/detalji-page.component';
+import { TuristaRezervacijeComponent } from './turista/turista-rezervacije/turista-rezervacije.component';
+import { VlasnikRezervacijeComponent } from './vlasnik/vlasnik-rezervacije/vlasnik-rezervacije.component';
+import { KorisniciComponent } from './admin/korisnici/korisnici.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
     {path: "vlasnik", component: VikendiceGridComponent},
     {path: "turista", component: VikendiceGridComponent},
-    {path: "admin", component:AdminComponent},
+    {path: "admin", component:KorisniciComponent},
     {path: "loginAdmin", component: LoginAdminComponent},
     {path: "login",component:LoginComponent},
     {path: "profile", component:ProfileComponent},
     {path:  "vlasnik/mojeVikendice",component:VikendiceGridComponent},
+    {path: "turista/vikendice",component:VikendiceGridComponent},
     {path: "vlasnik/dodajVikendicu",component: CreateVikendicaComponent},
     {path: 'vlasnik/urediVikendicu/:id',component: EditVikendicaComponent},
     {path: 'turista/detalji/:id',component: DetaljiPageComponent},
+    {path: 'turista/mojeRezervacije',component: TuristaRezervacijeComponent },
+    {path: 'vlasnik/vikendice',component: VikendiceGridComponent },
+    {path: 'vlasnik/rezervacije',component: VlasnikRezervacijeComponent }
+
 ];

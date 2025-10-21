@@ -1,0 +1,173 @@
+<mat-horizontal-stepper linear #stepper>
+  <mat-step [stepControl]="firstFormGroup">
+    <form [formGroup]="firstFormGroup">
+      <ng-template matStepLabel>Detalji rezervacije</ng-template>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Datum dolaska</mat-label>
+            <input matInput [matDatepicker]="pickerStart" formControlName="startDate" required [min]="today" (dateChange)="onStartDateChange($event)">
+            <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+            <mat-datepicker #pickerStart></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label matTooltip="Unesite vreme između 14:00 i 23:00" matTooltipPosition="above">Vreme dolaska</mat-label>
+            <input matInput type="time" formControlName="startTime" required>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Datum odlaska</mat-label>
+            <input matInput [matDatepicker]="pickerEnd" formControlName="endDate" required [min]="minEndDate">
+            <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+            <mat-datepicker #pickerEnd></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label matTooltip="Unesite vreme između 00:00 i 10:00" matTooltipPosition="above">Vreme odlaska</mat-label>
+            <input matInput type="time" formControlName="endTime" required
+            max="10:00">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Broj odraslih</mat-label>
+            <input matInput type="number" formControlName="odrasli" required min="1" max="10">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Broj dece</mat-label>
+            <input matInput type="number" formControlName="deca" min="0" max="10">
+          </mat-form-field>
+        </div>
+
+      </div>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button mat-raised-button color="primary" matStepperNext
+                [disabled]="!firstFormGroup.valid"
+                (click)="prenesiPodatke()">
+          Nastavi na plaćanje
+        </button>
+      </div>
+
+      @if (successMessage) {
+        <div class="row mt-4">
+          <div class="col-12">
+            <mat-card class="success-card">
+              <mat-card-content>{{ successMessage }}</mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+        }
+
+        @if (errorMessage!='Unesite ispravan broj kartice' && errorMessage!='') {
+          <div class="row mt-4">
+          <div class="col-12">
+              <mat-card class="error-card">
+              <mat-card-content>{{ errorMessage }}</mat-card-content>
+              </mat-card>
+          </div>
+          </div>
+        }
+
+    </form>
+  </mat-step>
+
+    <mat-step [stepControl]="secondFormGroup">
+    <form [formGroup]="secondFormGroup" class="booking-step-two">
+        <ng-template matStepLabel>Plaćanje</ng-template>
+
+        <section class="payment-section container py-4">
+        <div class="row gx-5 gy-4 align-items-stretch">
+
+            <div class="col-lg-6">
+            <mat-card class="booking-summary smooth-card">
+                <mat-card-header>
+                <mat-card-title>Pregled rezervacije</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                <ul class="summary-list">
+                    <li><strong>Naziv vikendice:</strong> {{ selectedVikendica?.naziv }}</li>
+                    <li><strong>Datum dolaska:</strong> {{ start | date:'dd.MM.yyyy, HH:mm' }}</li>
+                    <li><strong>Datum odlaska:</strong> {{ end | date:'dd.MM.yyyy, HH:mm' }}</li>
+                    <li><strong>Odraslih:</strong> {{ odrasli }}</li>
+                    <li><strong>Dece:</strong> {{ deca }}</li>
+                </ul>
+
+                <div class="price-divider"></div>
+
+                <div class="price-box">
+                    <span>Ukupna cena:</span>
+                    <strong>{{ ukupnaCena | currency:'EUR':'symbol':'1.0-0' }}</strong>
+                </div>
+                </mat-card-content>
+            </mat-card>
+            </div>
+
+            <div class="col-lg-6">
+            <mat-card class="payment-card smooth-card">
+                <mat-card-header>
+                <mat-card-title>Plaćanje</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                <form [formGroup]="paymentForm" class="payment-form">
+
+                    <mat-form-field appearance="outline" class="w-100 mb-3">
+                    <mat-label>Broj kreditne kartice</mat-label>
+                    <input matInput formControlName="creditCard" placeholder="XXXX XXXX XXXX XXXX" required>
+                    @if (paymentForm.get('creditCard')?.invalid) {
+                        <mat-error>Unesite ispravan broj kartice.</mat-error>
+                    }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-100 mb-3">
+                    <mat-label>Dodatni zahtev (opciono)</mat-label>
+                    <textarea matInput formControlName="opis"
+                                rows="3" maxlength="500"
+                                placeholder="Do 500 karaktera..."></textarea>
+                    <mat-hint align="end">{{ paymentForm.get('opis')?.value?.length || 0 }}/500</mat-hint>
+                    </mat-form-field>
+
+                </form>
+                </mat-card-content>
+            </mat-card>
+            </div>
+          </div>
+        </section>
+
+        <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+        <button mat-stroked-button matStepperPrevious class="back-btn">
+            ← Nazad
+        </button>
+        <button mat-flat-button color="accent" (click)="potvrdi()" class="confirm-btn">
+           Plati
+        </button>
+        </div>
+
+        @if (errorMessage=="Unesite ispravan broj kartice") {
+          <div class="row mt-4">
+          <div class="col-12">
+              <mat-card class="error-card">
+              <mat-card-content>{{ errorMessage }}</mat-card-content>
+              </mat-card>
+          </div>
+          </div>
+        }
+
+    </form>
+    </mat-step>
+</mat-horizontal-stepper>

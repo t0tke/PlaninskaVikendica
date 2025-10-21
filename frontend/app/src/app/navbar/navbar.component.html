@@ -26,14 +26,14 @@
         }
         @else if(typeLogged=='turista'){
           <ng-container>
-            <li class="nav-item"><a class="nav-link" routerLink="/vikendice">Vikendice</a></li>
-            <li class="nav-item"><a class="nav-link" routerLink="/rezervacije">Rezervacije</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/turista/vikendice']">Vikendice</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['turista/mojeRezervacije']">Rezervacije</a></li>
           </ng-container>
         }
         @else if(typeLogged=='vlasnik'){
           <ng-container>
-            <li class="nav-item"><a class="nav-link" routerLink="/rezervacije">Rezervacije</a></li>
-            <li class="nav-item"><a class="nav-link" routerLink="/vlasnik/mojeVikendice">Moje vikendice</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/vlasnik/rezervacije']">Rezervacije</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/vlasnik/vikendice']">Moje vikendice</a></li>
             <li class="nav-item"><a class="nav-link" routerLink="/statistika">Statistika</a></li>
           </ng-container>
         }

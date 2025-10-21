@@ -43,9 +43,15 @@
       </div>
     </div>
 
-    <button class="btn rezervisi-btn px-5 py-2 fw-semibold text-uppercase">
-      Rezerviši
+    <button class="btn btn-success rezervisi-btn" (click)="showBooking = !showBooking">
+    {{ showBooking ? 'Zatvori' : 'Rezerviši' }}
     </button>
+
+    @if (showBooking) {
+    <app-booking-form [selectedVikendica]="vikendica"></app-booking-form>
+    }
+    
+
 
     <div class="map-container my-5">
     <h4 class="text-success fw-semibold text-center mb-3">Lokacija</h4>

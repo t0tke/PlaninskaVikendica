@@ -64,5 +64,24 @@ export class UserService {
     return this.httpClient.get<number>("http://localhost:4000/users/guest/getNumRegOwners")
   }
 
+  getAllActiveUsers(){
+    return this.httpClient.get<User[]>("http://localhost:4000/users/getAllActiveUsers")
+  }
+
+  deleteUser(username:String){
+    const data={username:username}
+    return this.httpClient.post<number>("http://localhost:4000/users/deleteUser",data)
+  }
+
+  turnOnDeactivated(username:String){
+    const data={username:username}
+    return this.httpClient.post<number>("http://localhost:4000/users/turnOnDeactivated",data)
+  }
+
+  turnOffDeactivated(username:String){
+    const data={username:username}
+     return this.httpClient.post<number>("http://localhost:4000/users/turnOffDeactivated",data)
+  }
+
 
 }
