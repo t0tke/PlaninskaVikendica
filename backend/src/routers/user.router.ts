@@ -42,4 +42,22 @@ userRouter.route('/guest/getNumRegOwners').get(
     (req,res)=>new UserController().getNumRegTurists(req,res)
 )
 
+userRouter.route('/getAllActiveUsers').get(
+    (req,res)=>new UserController().getAllActiveUsers(req,res)
+)
+
+userRouter.route('/deleteUser').post(
+    (req,res)=>new UserController().deleteUser(req,res)
+)
+
+userRouter.route('/turnOnDeactivated').post(
+    (req,res)=>new UserController().turnOnDeactivated(req,res)
+)
+
+userRouter.route('/turnOffDeactivated').post(
+    (req,res)=>new UserController().turnOffDeactivated(req,res)
+)
+
+
+
 export default userRouter;

@@ -43,7 +43,7 @@ class VikendicaController {
         };
         this.getVikById = (req, res) => {
             let id = req.body._id;
-            console.log(id);
+            //console.log(id)
             if (id) {
                 vikendica_1.default.findOne({ _id: id }).then(vikendica => {
                     console.log(vikendica);

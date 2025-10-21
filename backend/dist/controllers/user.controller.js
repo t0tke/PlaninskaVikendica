@@ -13,7 +13,7 @@ class UserController {
         this.login = (req, res) => {
             let u = req.body.username;
             let p = req.body.password;
-            user_1.default.findOne({ username: u }).then((user) => {
+            user_1.default.findOne({ username: u, deactivated: false }).then((user) => {
                 if (!user)
                     return res.json(null);
                 bcrypt_1.default.compare(p, user.password || '')
@@ -160,7 +160,6 @@ class UserController {
         };
         this.getNumRegTurists = (req, res) => {
             user_1.default.find({ type: 'turista', active: true }).then(array => {
-                console.log(array.length);
                 res.json(array.length);
             }).catch(err => {
                 console.log(err);
@@ -169,8 +168,39 @@ class UserController {
         };
         this.getNumRegOwners = (req, res) => {
             user_1.default.find({ type: 'vlasnik', active: true }).then(array => {
-                console.log(array.length);
                 res.json(array.length);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
+        this.getAllActiveUsers = (req, res) => {
+            user_1.default.find({ type: { $ne: 'admin' }, active: true }).then(users => {
+                res.json(users);
+            }).catch(err => {
+                console.log(err);
+                res.json([]);
+            });
+        };
+        this.deleteUser = (req, res) => {
+            user_1.default.deleteOne({ username: req.body.username }).then(ok => {
+                res.json(1);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
+        this.turnOnDeactivated = (req, res) => {
+            user_1.default.updateOne({ username: req.body.username }, { deactivated: true }).then(ok => {
+                res.json(1);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
+        this.turnOffDeactivated = (req, res) => {
+            user_1.default.updateOne({ username: req.body.username }, { deactivated: false }).then(ok => {
+                res.json(1);
             }).catch(err => {
                 console.log(err);
                 res.json(-1);

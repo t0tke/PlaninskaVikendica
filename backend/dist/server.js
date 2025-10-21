@@ -9,6 +9,7 @@ const mongoose_1 = __importDefault(require("mongoose"));
 const user_router_1 = __importDefault(require("./routers/user.router"));
 const vikendica_router_1 = __importDefault(require("./routers/vikendica.router"));
 const path_1 = __importDefault(require("path"));
+const rezervacija_router_1 = __importDefault(require("./routers/rezervacija.router"));
 const app = (0, express_1.default)();
 app.use((0, cors_1.default)());
 app.use(express_1.default.json());
@@ -20,6 +21,7 @@ conn.once('open', () => {
 const router = express_1.default.Router();
 router.use("/users", user_router_1.default);
 router.use("/vikendica", vikendica_router_1.default);
+router.use('/rezervacija', rezervacija_router_1.default);
 router.use("/uploads", express_1.default.static(path_1.default.join(__dirname, '../uploads')));
 app.use('/', router);
 app.listen(4000, () => console.log('Express running on port 4000'));

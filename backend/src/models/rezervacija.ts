@@ -1,36 +1,71 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
-const rezervacijaSchema = new mongoose.Schema(
-    {
-        vikendica: String,
-        turista: String,
-        vlasnik: String,
+const Schema = mongoose.Schema;
 
-        datumPocetka: Date,
-        datumKraja: Date,
+const RezervacijaSchema = new Schema({
+  vikendica: {
+    type: String,
+    required: true
+  },
+  turista: {
+    type: String,
+    required: true
+  },
+  vlasnik: {
+    type: String,
+    required: true
+  },
+  start: {
+    type: Date,
+    required: true
+  },
+  end: {
+    type: Date,
+    required: true
+  },
+  odrasli: {
+    type: Number,
+    required: true,
+    min: 1
+  },
+  deca: {
+    type: Number,
+    default: 0,
+    min: 0
+  },
+  opis: {
+    type: String,
+    maxlength: 500,
+    default: ""
+  },
+  status: {
+    type: String,
+    enum: ["naCekanju", "prihvacena", "odbijena", "otkazana"],
+    default: "naCekanju"
+  },
+  odbijenica: {
+    type: String,
+    default: ""
+  },
+  ocena: {
+    type: Number,
+    min: 1,
+    max: 5
+  },
+  komentar: {
+    type: String,
+    default: ""
+  },
+  ukupnaCena: {
+    type: Number,
+    default: 0
+  },
+  datumKreiranja: {
+    type: Date,
+    default: Date.now
+  }
+}, {
+  versionKey: false // da ne dodaje "__v" polje u bazu
+});
 
-        brojOdraslih: Number,
-        brojDece: Number,
-
-        ukupnaCena: Number,
-        brojKartice: String,
-        dodatniZahtevi: String,
-
-        status: {
-            type: String,
-            enum: ["naCekanju", "prihvacena", "odbijena", "zavrsena", "otkazana"],
-            default: "naCekanju"
-        },
-
-        komentarVlasnika: String,
-        komentarTuriste: String,
-        ocenaTuriste: Number,
-
-        datumRezervacije: {
-            type: Date,
-            default: Date.now
-        }
-    }
-);
-
-export default mongoose.model('RezervacijaModel', rezervacijaSchema, 'rezervacije');
+export default mongoose.model("Rezervacija", RezervacijaSchema, "rezervacije");

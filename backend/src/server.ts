@@ -4,6 +4,7 @@ import mongoose from 'mongoose'
 import userRouter from './routers/user.router'
 import vikendiceRouter from './routers/vikendica.router'
 import path from 'path';
+import rezervacijaRouter from './routers/rezervacija.router'
 
 const app = express()
 app.use(cors())
@@ -18,6 +19,7 @@ conn.once('open', ()=>{
 const router = express.Router()
 router.use("/users", userRouter)
 router.use("/vikendica",vikendiceRouter)
+router.use('/rezervacija',rezervacijaRouter)
 router.use("/uploads", express.static(path.join(__dirname, '../uploads')))
 app.use('/', router)
 

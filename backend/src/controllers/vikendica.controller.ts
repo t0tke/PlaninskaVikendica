@@ -53,7 +53,7 @@ export class VikendicaController{
     getVikById = (req:express.Request,res:express.Response) =>{
 
         let id=req.body._id;
-        console.log(id)
+        //console.log(id)
 
         if(id){
             VikendicaM.findOne({_id:id}).then(vikendica=>{

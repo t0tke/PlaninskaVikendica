@@ -11,7 +11,7 @@ export class UserController{
         let u = req.body.username;
         let p = req.body.password;
 
-        UserM.findOne({username: u}).then((user)=>{
+        UserM.findOne({username: u, deactivated: false}).then((user)=>{
             if (!user) return res.json(null);
 
             bcrypt.compare(p, user.password || '')
@@ -194,6 +194,43 @@ export class UserController{
     getNumRegOwners=(req:express.Request,res:express.Response)=>{
         UserM.find({type: 'vlasnik', active: true}).then(array=>{
             res.json(array.length)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
+    getAllActiveUsers=(req:express.Request,res:express.Response)=>{
+        UserM.find({type: { $ne: 'admin' }, active: true}).then(users=>{
+            res.json(users)
+        }).catch(err=>{
+            console.log(err)
+            res.json([])
+        })
+    }
+
+    deleteUser=(req:express.Request,res:express.Response)=>{
+        UserM.deleteOne({username:req.body.username}).then(ok=>{
+            res.json(1)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
+    turnOnDeactivated=(req:express.Request,res:express.Response)=>{
+        UserM.updateOne({username:req.body.username},{deactivated:true}).then(ok=>{
+            res.json(1)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+    
+
+    turnOffDeactivated=(req:express.Request,res:express.Response)=>{
+        UserM.updateOne({username:req.body.username},{deactivated:false}).then(ok=>{
+            res.json(1)
         }).catch(err=>{
             console.log(err)
             res.json(-1)

@@ -47,6 +47,10 @@ const userSchema = new mongoose_1.default.Schema({
     active: {
         type: Boolean,
         default: false
+    },
+    deactivated: {
+        type: Boolean,
+        default: false
     }
 }, { versionKey: false });
 exports.default = mongoose_1.default.model('UserModel', userSchema, 'users');

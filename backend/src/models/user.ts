@@ -56,6 +56,11 @@ const userSchema = new mongoose.Schema(
   active: {
     type: Boolean,
     default: false               
+  },
+  
+  deactivated: {
+    type: Boolean,
+    default: false
   }
 
 }, { versionKey: false });
