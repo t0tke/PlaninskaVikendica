@@ -60,4 +60,11 @@ export class DetaljiPageComponent implements OnInit{
       .bindPopup(`<b>${this.vikendica.naziv}</b><br>${this.vikendica.mesto}`)
       .openPopup();
   }
+
+  canDisable(){
+    const today=new Date()
+    if(!this.vikendica.blokiranaDo) return false;
+    return new Date(this.vikendica.blokiranaDo).getTime()>today.getTime()
+  }
+
 }

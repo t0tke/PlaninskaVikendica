@@ -126,17 +126,33 @@
               <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ v.mesto }}
             </p>
 
-            @if(user.type=='turista'){
-                <div class="mb-3">
-                <span class="text-warning fs-5">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i>
-                </span>
-                <small class="text-muted fs-6">(4.5)</small>
+            @if (user.type === 'turista') {
+              <div class="mb-3 d-flex flex-column align-items-center">
+                <div class="rating-wrapper d-inline-flex align-items-center justify-content-center">
+                  <div class="stars position-relative d-inline-block">
+                    <!-- sive pozadinske zvezdice -->
+                    <div class="stars-bg text-muted">
+                      @for (i of [1, 2, 3, 4, 5]; track $index) {
+                        <i class="bi bi-star"></i>
+                      }
+                    </div>
+
+                    <!-- zlatni sloj koji se popunjava procentualno -->
+                    <div
+                      class="stars-fill text-warning position-absolute top-0 start-0 overflow-hidden"
+                      [style.width.%]="(getProsecnaOcena(v) / 5) * 100"
+                    >
+                      @for (i of [1, 2, 3, 4, 5]; track $index) {
+                        <i class="bi bi-star-fill"></i>
+                      }
+                    </div>
+                  </div>
+
+                  <small class="text-muted fs-6 ms-2">
+                    ({{ getProsecnaOcena(v).toFixed(1) }})
+                  </small>
                 </div>
+              </div>
             }
 
             <div

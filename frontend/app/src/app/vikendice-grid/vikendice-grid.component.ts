@@ -148,4 +148,11 @@ export class VikendiceGridComponent implements OnInit{
     this.router.navigate(["/turista/detalji", v._id]);
   }
 
+  getProsecnaOcena(v: any): number {
+    if (!v.ocene || v.ocene.length === 0) return 0;
+    const zbir = v.ocene.reduce((sum: number, o: any) => sum + o.ocena, 0);
+    return zbir / v.ocene.length;
+  }
+
+
 }

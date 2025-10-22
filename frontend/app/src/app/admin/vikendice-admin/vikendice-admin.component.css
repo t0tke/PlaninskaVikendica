@@ -1,0 +1,33 @@
+.table-danger {
+  background-color: #ffeaea !important;
+  transition: background 0.3s ease;
+}
+
+.btn-outline-danger {
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.btn-outline-danger {
+  transition: all 0.25s ease;
+
+  &:disabled,
+  &.disabled {
+    color: #d56b6b !important;       
+    border-color: #e6a5a5 !important; 
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 0.9;                    
+
+    i {
+      color: #d56b6b !important;       
+    }
+  }
+
+  &:not(:disabled):hover {
+    background-color: #dc3545 !important;
+    color: #fff !important;
+    border-color: #dc3545 !important;
+    transform: scale(1.03);
+  }
+}

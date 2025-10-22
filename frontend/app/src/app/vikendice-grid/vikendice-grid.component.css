@@ -61,3 +61,25 @@
     font-size: 1.5rem;
   }
 }
+
+.rating-wrapper {
+  .stars {
+    position: relative;
+    font-size: 1.2rem;
+    line-height: 1;
+
+    .stars-bg {
+      color: #dcdcdc; /* svetlosiva pozadina */
+    }
+
+    .stars-fill {
+      color: #FFD700; /* zlatna boja */
+      white-space: nowrap;
+      transition: width 0.3s ease;
+    }
+  }
+
+  small {
+    font-weight: 500;
+  }
+}

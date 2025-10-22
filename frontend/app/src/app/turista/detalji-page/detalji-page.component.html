@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <button class="btn btn-success rezervisi-btn" (click)="showBooking = !showBooking">
+    <button class="btn btn-success rezervisi-btn" [disabled]="canDisable()==true"  (click)="showBooking = !showBooking">
     {{ showBooking ? 'Zatvori' : 'Rezerviši' }}
     </button>
 

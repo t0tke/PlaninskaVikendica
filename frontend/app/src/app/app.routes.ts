@@ -15,6 +15,7 @@ import { VlasnikRezervacijeComponent } from './vlasnik/vlasnik-rezervacije/vlasn
 import { KorisniciComponent } from './admin/korisnici/korisnici.component';
 import { AdminEditProfileComponent } from './admin/admin-edit-profile/admin-edit-profile.component';
 import { ZahteviComponent } from './admin/zahtevi/zahtevi.component';
+import { VikendiceAdminComponent } from './admin/vikendice-admin/vikendice-admin.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
@@ -34,4 +35,5 @@ export const routes: Routes = [
     {path: 'vlasnik/rezervacije',component: VlasnikRezervacijeComponent },
     {path: 'admin/urediProfil/:username',component: AdminEditProfileComponent},
     {path: 'admin/zahtevi',component:ZahteviComponent},
+    {path: 'admin/vikendice',component:VikendiceAdminComponent}
 ];

@@ -51,5 +51,12 @@ export class VikendicaService {
     return this.httpClient.post<number>("http://localhost:4000/vikendica/addOcena",data)
   }
 
-  
+  dohvatiSveNeblokirane(){
+    return this.httpClient.get<Vikendica[]>("http://localhost:4000/vikendica/dohvatiSveNeblokirane")
+  }
+
+  blokirajNa48h(_id:String,blokiranaDo:Date){
+    const data={_id:_id,blokiranaDo:blokiranaDo}
+    return this.httpClient.post<number>("http://localhost:4000/vikendica/blokirajNa48h",data)
+  }
 }

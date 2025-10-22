@@ -1,0 +1,56 @@
+<div class="container mt-4 mb-5">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="fw-semibold text-success mb-0">Pregled vikendica</h3>
+    <span class="badge bg-light text-success border border-success px-3 py-2 shadow-sm">
+      {{ vikendice.length }} ukupno
+    </span>
+  </div>
+
+  <div class="table-responsive shadow rounded-4 overflow-hidden bg-white">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-success text-center">
+        <tr>
+          <th style="width: 5%">#</th>
+          <th style="width: 25%">Naziv</th>
+          <th style="width: 20%">Mesto</th>
+          <th style="width: 15%">Vlasnik</th>
+          <th style="width: 15%">Prosečna ocena</th>
+          <th style="width: 20%">Akcije</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-center">
+        @for (v of vikendice; track v._id; let i = $index) {
+          <!-- crveno ako poslednje 3 ocene < 2 -->
+          <tr [class.table-danger]="isSlabaVikendica(v)">
+            <td class="fw-bold text-secondary">{{ i + 1 }}</td>
+            <td class="fw-medium text-dark">{{ v.naziv }}</td>
+            <td class="text-muted">{{ v.mesto }}</td>
+            <td class="fw-medium text-dark">{{ v.vlasnik }}</td>
+            <td>
+              @if (v.ocene.length > 0) {
+                <span class="fw-semibold text-success">
+                  {{ getProsecnaOcena(v).toFixed(1) }}
+                </span>
+              } @else {
+                <span class="text-muted fst-italic">bez ocena</span>
+              }
+            </td>
+            <td>
+              <button class="btn btn-outline-danger btn-sm fw-semibold" [disabled]="isSlabaVikendica(v)==false" (click)="blokirajVikendicu(v)">
+                  <i class="bi bi-ban me-1"></i> Blokiraj (48h)
+                </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-muted text-center py-4">
+              <i class="bi bi-house-x fs-4 text-secondary me-2"></i>
+              Nema registrovanih vikendica.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
