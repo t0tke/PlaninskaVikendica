@@ -51,13 +51,10 @@ const RezervacijaSchema = new Schema({
         default: ""
     },
     ocena: {
-        type: Number,
-        min: 1,
-        max: 5
-    },
-    komentar: {
-        type: String,
-        default: ""
+        korisnik: { type: String },
+        ocena: { type: Number, min: 1, max: 5 },
+        komentar: { type: String },
+        datum: { type: Date }
     },
     ukupnaCena: {
         type: Number,
@@ -68,6 +65,6 @@ const RezervacijaSchema = new Schema({
         default: Date.now
     }
 }, {
-    versionKey: false // da ne dodaje "__v" polje u bazu
+    versionKey: false
 });
 exports.default = mongoose_1.default.model("Rezervacija", RezervacijaSchema, "rezervacije");

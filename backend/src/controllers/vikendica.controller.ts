@@ -160,4 +160,14 @@ export class VikendicaController{
         });
     };
 
+    addOcena= (req:express.Request,res: express.Response) =>{
+        let ocenica={korisnik:req.body.korisnik, ocena:req.body.ocena, komentar:req.body.komentar, datum:new Date() }
+        VikendicaM.updateOne({_id:req.body._id},{ $push: { ocene: ocenica } }).then(ok=>{
+            console.log("USEPSAN UPDATE")
+            res.json(1)
+        }).catch(err=>{
+            res.json(-1)
+        })
+    }
+
 }

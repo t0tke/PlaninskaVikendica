@@ -2,11 +2,11 @@ import express from 'express'
 import RezervacijaM from '../models/rezervacija'
 import VikendicaM from '../models/vikendica'
 import vikendica from '../models/vikendica';
+import { stringify } from 'querystring';
 
 export class RezervacijaController{
     
     rezervacija = (req: express.Request, res: express.Response)=>{
-        console.log(req.body); 
 
         let rezervacija={
             start:new Date(req.body.start),
@@ -31,7 +31,6 @@ export class RezervacijaController{
     dohvatiMojeAktuelneRez=(req:express.Request,res:express.Response)=>{
         const danas=new Date()
         RezervacijaM.find({turista:req.body.turista, status:'prihvacena', end: { $gte: danas }}).then(rezervacije=>{
-            console.log(rezervacije)
             res.json(rezervacije)
         }).catch(err=>{
             console.log(err)
@@ -49,7 +48,6 @@ export class RezervacijaController{
         })
         .sort({ datumKreiranja: -1 }) 
         .then(rezervacije => {
-            console.log(rezervacije);
             res.json(rezervacije);
         })
         .catch(err => {
@@ -79,6 +77,72 @@ export class RezervacijaController{
             res.json({message:"Uspešno otkazana"})
         }).catch(err=>{
             res.json({message:'Nije uspelo otkazivanje rezervacije'})
+        })
+    }
+
+    getRezervationLast24h = (req: express.Request, res: express.Response) => {
+        const danas = new Date();
+        const pre24h = new Date(danas.getTime() - 24 * 60 * 60 * 1000); 
+
+        RezervacijaM.find({
+            datumKreiranja: { $gte: pre24h } 
+        }).then(rezervacije => {
+            res.json(rezervacije);
+        }).catch(err => {
+            console.log(err);
+            res.json([]);
+        });
+    };
+
+    getRezervationLast7d = (req: express.Request, res: express.Response) => {
+        const danas = new Date();
+        const pre7d = new Date(danas.getTime() - 7 * 24 * 60 * 60 * 1000); 
+
+        RezervacijaM.find({
+            datumKreiranja: { $gte: pre7d } 
+        }).then(rezervacije => {
+            res.json(rezervacije);
+        }).catch(err => {
+            console.log(err);
+            res.json([]);
+        });
+    };
+
+    getRezervationLast30d = (req: express.Request, res: express.Response) => {
+        const danas = new Date();
+        const pre30d = new Date(danas.getTime() - 30 * 24 * 60 * 60 * 1000); 
+
+        RezervacijaM.find({
+            datumKreiranja: { $gte: pre30d } 
+        }).then(rezervacije => {
+            res.json(rezervacije);
+        }).catch(err => {
+            console.log(err);
+            res.json([]);
+        });
+    };
+
+    getFinishedRezervation = (req: express.Request, res: express.Response) => {
+        console.log(req.body.turista)
+        const danas=new Date();
+        RezervacijaM.find({
+            turista:req.body.turista,
+            end:{$lt: danas}
+        }).then(rezervacije => {
+            res.json(rezervacije);
+        }).catch(err => {
+            console.log(err);
+            res.json([]);
+        });
+    };
+
+    addOcena = (req:express.Request,res: express.Response) =>{
+        let ocenica={korisnik:req.body.korisnik, ocena:req.body.ocena, komentar:req.body.komentar, datum:new Date() }
+        RezervacijaM.updateOne({_id:req.body._id},{ocena:ocenica}).then(ok=>{
+            console.log("USEPSAN UPDATE")
+            res.json(1)
+        }).catch(err=>{
+            res.json(-1)
         })
     }
 

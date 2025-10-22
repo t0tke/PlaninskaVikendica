@@ -28,5 +28,26 @@ rezervacijaRouter.route('/otkazi').post(
     (req, res)=>new RezervacijaController().otkaziRezervaciju(req, res)
 )
 
+rezervacijaRouter.route('/getRezervationLast24h').get(
+    (req, res)=>new RezervacijaController().getRezervationLast24h(req, res)
+)
+
+rezervacijaRouter.route('/getRezervationLast7d').get(
+    (req, res)=>new RezervacijaController().getRezervationLast7d(req, res)
+)
+
+rezervacijaRouter.route('/getRezervationLast30d').get(
+    (req, res)=>new RezervacijaController().getRezervationLast30d(req, res)
+)
+
+rezervacijaRouter.route('/getFinishedRezervation').post(
+    (req, res)=>new RezervacijaController().getFinishedRezervation(req, res)
+)
+
+rezervacijaRouter.route('/addOcena').post(
+    (req, res)=>new RezervacijaController().addOcena(req, res)
+)
+
+
 
 export default rezervacijaRouter;

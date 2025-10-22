@@ -132,6 +132,15 @@ class VikendicaController {
                 res.json({ message: 'Greška pri pronalaženju vikendice' });
             });
         };
+        this.addOcena = (req, res) => {
+            let ocenica = { korisnik: req.body.korisnik, ocena: req.body.ocena, komentar: req.body.komentar, datum: new Date() };
+            vikendica_1.default.updateOne({ _id: req.body._id }, { $push: { ocene: ocenica } }).then(ok => {
+                console.log("USEPSAN UPDATE");
+                res.json(1);
+            }).catch(err => {
+                res.json(-1);
+            });
+        };
     }
 }
 exports.VikendicaController = VikendicaController;

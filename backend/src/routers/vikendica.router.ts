@@ -24,4 +24,6 @@ vikendicaRouter.post(
   (req, res) => new VikendicaController().updateVik(req, res)
 );
 
+vikendicaRouter.route('/addOcena').post((req,res)=>new VikendicaController().addOcena(req,res));
+
 export default vikendicaRouter;

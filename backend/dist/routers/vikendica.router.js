@@ -13,4 +13,5 @@ vikendicaRouter.route('/getVikById').post((req, res) => new vikendica_controller
 vikendicaRouter.route('/getAllVik').get((req, res) => new vikendica_controller_1.VikendicaController().getAllVik(req, res));
 vikendicaRouter.route('/deleteVik').post((req, res) => new vikendica_controller_1.VikendicaController().deleteVik(req, res));
 vikendicaRouter.post('/updateVik', upload_1.default.array('noveSlike'), (req, res) => new vikendica_controller_1.VikendicaController().updateVik(req, res));
+vikendicaRouter.route('/addOcena').post((req, res) => new vikendica_controller_1.VikendicaController().addOcena(req, res));
 exports.default = vikendicaRouter;
