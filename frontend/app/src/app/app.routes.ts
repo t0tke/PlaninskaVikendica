@@ -33,5 +33,5 @@ export const routes: Routes = [
     {path: 'vlasnik/vikendice',component: VikendiceGridComponent },
     {path: 'vlasnik/rezervacije',component: VlasnikRezervacijeComponent },
     {path: 'admin/urediProfil/:username',component: AdminEditProfileComponent},
-    {path: 'admin/zahtevi',component:ZahteviComponent}
+    {path: 'admin/zahtevi',component:ZahteviComponent},
 ];

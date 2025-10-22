@@ -41,5 +41,32 @@ export class RezervacijaService {
     return this.httpClient.post<Message>("http://localhost:4000/rezervacija/otkazi", data)
   }
 
+  getRezervationLast24h(){
+    return this.httpClient.get<Rezervacija[]>("http://localhost:4000/rezervacija/getRezervationLast24h")
+  }
+
+  getRezervationLast7d(){
+    return this.httpClient.get<Rezervacija[]>("http://localhost:4000/rezervacija/getRezervationLast7d")
+  }
+
+  getRezervationLast30d(){
+    return this.httpClient.get<Rezervacija[]>("http://localhost:4000/rezervacija/getRezervationLast30d")
+  }
+
+  getFinishedRezervation(username:String){
+    const data={turista:username}
+    return this.httpClient.post<Rezervacija[]>("http://localhost:4000/rezervacija/getFinishedRezervation",data)
+  }
+
+  addOcena(_id:string,username:string,ocena:number,komentar:string){
+    const data={
+      _id:_id,
+      korisnik:username,
+      ocena:ocena,
+      komentar:komentar
+    }
+    return this.httpClient.post<number>("http://localhost:4000/rezervacija/addOcena",data)
+  }
+
 
 }

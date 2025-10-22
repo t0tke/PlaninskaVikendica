@@ -5,12 +5,15 @@ import { Rezervacija } from '../../models/rezervacija';
 import { Vikendica } from '../../models/vikendica';
 import { RezervacijaService } from '../../services/rezervacija.service';
 import { VikendicaService } from '../../services/vikendica.service';
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as bootstrap from 'bootstrap'; 
+
 
 @Component({
   selector: 'app-turista-rezervacije',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe,FormsModule,CommonModule],
   templateUrl: './turista-rezervacije.component.html',
   styleUrl: './turista-rezervacije.component.css'
 })
@@ -28,7 +31,14 @@ export class TuristaRezervacijeComponent implements OnInit{
         }
       })
 
-
+      this.rezervacijaService.getFinishedRezervation(this.username).subscribe(data=>{
+        this.arhiva=data
+        for(let i=0;i<this.arhiva.length;i++){
+          this.vikendicaService.getVikById(this.arhiva[i].vikendica).subscribe(data=>{
+            this.vikendiceArhiva[i]=data
+          })
+        }
+      })
   }
 
   username:string=''
@@ -37,6 +47,12 @@ export class TuristaRezervacijeComponent implements OnInit{
   private rezervacijaService=inject(RezervacijaService)
   private vikendicaService=inject(VikendicaService)
   message=''
+  arhiva:Rezervacija[]=[]
+  vikendiceArhiva:Vikendica[]=[]
+  trenutnaOcena=0
+  komentar=''
+  aktivnaRezervacija?:Rezervacija;
+
 
   canCancel(start:Date){
     const today = new Date();
@@ -51,6 +67,41 @@ export class TuristaRezervacijeComponent implements OnInit{
       this.message=data.message
       this.ngOnInit()
     })
+    }
+  }
+
+
+  otvoriModal(r: Rezervacija) {
+    this.aktivnaRezervacija = r; 
+    this.trenutnaOcena = 0;      
+    this.komentar = '';   
+
+    const modalEl = document.getElementById('oceniModal');
+    if (modalEl) {
+      const modal = new bootstrap.Modal(modalEl);
+      modal.show();               
+    }
+  }
+
+  postaviOcenu(n: number) {
+    this.trenutnaOcena = n;
+  }
+
+  potvrdiOcenu(){
+    if(this.aktivnaRezervacija?._id){
+      this.rezervacijaService.addOcena(this.aktivnaRezervacija?._id,this.username,this.trenutnaOcena,this.komentar).subscribe(data=>{
+      this.vikendicaService.addOcena(
+            this.aktivnaRezervacija?.vikendica!,
+            this.username,
+            this.trenutnaOcena,
+            this.komentar
+          ).subscribe(data => {
+            const modalEl = document.getElementById('oceniModal');
+            const modal = bootstrap.Modal.getInstance(modalEl!);
+            modal?.hide();
+            this.ngOnInit()
+          });}
+        )
     }
   }
 }

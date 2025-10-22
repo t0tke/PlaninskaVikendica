@@ -13,8 +13,12 @@ export class Rezervacija {
   status: "naCekanju" | "prihvacena" | "odbijena" | "otkazana" = "naCekanju";
   odbijenica?: string;
 
-  ocena?: number;
-  komentar?: string;
+  ocena?: {                        
+    korisnik: string;
+    ocena: number;
+    komentar: string;
+    datum: Date;
+  }
   ukupnaCena?: number;
 
   datumKreiranja: Date = new Date();

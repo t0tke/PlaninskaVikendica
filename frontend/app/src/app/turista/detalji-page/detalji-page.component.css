@@ -58,3 +58,50 @@
   border-radius: 16px;
   z-index: 5;
 }
+
+.komentari-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+  border-top: 1.5px solid #e8e8e8;
+  padding-top: 2rem;
+
+  h4 {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .card {
+    background-color: #fcfcfc;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+    padding: 1.25rem 1.5rem;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+      background: #fff;
+    }
+
+    span.fw-semibold {
+      font-size: 1rem;
+    }
+
+    p.text-secondary {
+      text-transform: none;
+      letter-spacing: 0.4px;
+      line-height: 1.6;
+    }
+
+    small {
+      font-size: 0.85rem;
+    }
+  }
+
+  .bi {
+    font-size: 1.15rem;
+    margin-left: 2px;
+  }
+}

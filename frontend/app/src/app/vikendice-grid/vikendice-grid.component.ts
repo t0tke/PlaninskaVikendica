@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../services/user.service';
 import { CommonModule } from '@angular/common';
+import { RezervacijaService } from '../services/rezervacija.service';
 
 @Component({
   selector: 'app-vikendice-grid',
@@ -37,6 +38,9 @@ export class VikendiceGridComponent implements OnInit{
         this.ucitajSveVikendice();
         this.userService.getNumRegTurists().subscribe(data=>this.ukupnoTurista=data)
         this.userService.getNumRegOwners().subscribe(data=>this.ukupnoVlasnika=data)
+        this.rezervacijaService.getRezervationLast24h().subscribe(data=>this.rezervacije24h=data.length)
+        this.rezervacijaService.getRezervationLast7d().subscribe(data=>this.rezervacije7dana=data.length)
+        this.rezervacijaService.getRezervationLast30d().subscribe(data=>this.rezervacije30dana=data.length)
         break;
     }
   }
@@ -48,6 +52,7 @@ export class VikendiceGridComponent implements OnInit{
   private vikendicaService=inject(VikendicaService)
   private router = inject(Router);
   private userService=inject(UserService)
+  private rezervacijaService=inject(RezervacijaService)
   filterNaziv=""
   filterMesto=""
   ukupnoTurista=0

@@ -57,6 +57,42 @@
     <h4 class="text-success fw-semibold text-center mb-3">Lokacija</h4>
     <div id="map" class="map shadow rounded-4"></div>
     </div>
-  </div>
+
+    <div class="komentari-container mt-5 pt-3 border-top">
+      <h4 class="text-success fw-semibold text-center mb-3">Komentari</h4>
+
+      @if (vikendica.ocene.length === 0) {
+        <p class="text-muted text-center fst-italic">
+          Još nema komentara za ovu vikendicu.
+        </p>
+      } @else {
+        <div class="lista-komentara">
+          @for (oc of vikendica.ocene; track $index) {
+            <div class="card shadow-sm border-0 mb-3 p-3 rounded-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold text-success">{{ oc.korisnik }}</span>
+
+                <div>
+                  @for (i of [1, 2, 3, 4, 5]; track $index) {
+                    <i class="bi"
+                      [class.bi-star-fill]="i <= oc.ocena"
+                      [class.bi-star]="i > oc.ocena"
+                      [class.text-warning]="i <= oc.ocena"
+                      [class.text-secondary]="i > oc.ocena">
+                    </i>
+                  }
+                </div>
+              </div>
+
+              <p class="text-secondary mb-1">{{ oc.komentar }}</p>
+              <small class="text-muted">{{ oc.datum | date:'dd.MM.yyyy' }}</small>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    </div>
+
 
 </section>

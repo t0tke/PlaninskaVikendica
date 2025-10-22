@@ -97,5 +97,4 @@ export class UserService {
     return this.httpClient.post<number>("http://localhost:4000/users/deactivateUser", data)
   }
 
-
 }

@@ -41,5 +41,15 @@ export class VikendicaService {
     return this.httpClient.post<Message>("http://localhost:4000/vikendica/updateVik", formData)
   }
 
+  addOcena(_id:string,username:string,ocena:number,komentar:string){
+    const data={
+      _id:_id,
+      korisnik:username,
+      ocena:ocena,
+      komentar:komentar
+    }
+    return this.httpClient.post<number>("http://localhost:4000/vikendica/addOcena",data)
+  }
+
   
 }
