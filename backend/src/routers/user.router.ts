@@ -58,6 +58,18 @@ userRouter.route('/turnOffDeactivated').post(
     (req,res)=>new UserController().turnOffDeactivated(req,res)
 )
 
+userRouter.route('/getAllUsersWaitingRegistration').get(
+    (req,res)=>new UserController().getAllUsersWaitingRegistration(req,res)
+)
+
+userRouter.route('/activateUser').post(
+    (req,res)=>new UserController().activateUser(req,res)
+)
+
+userRouter.route('/deactivateUser').post(
+    (req,res)=>new UserController().deactivateUser(req,res)
+)
+
 
 
 export default userRouter;

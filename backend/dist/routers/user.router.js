@@ -19,4 +19,7 @@ userRouter.route('/getAllActiveUsers').get((req, res) => new user_controller_1.U
 userRouter.route('/deleteUser').post((req, res) => new user_controller_1.UserController().deleteUser(req, res));
 userRouter.route('/turnOnDeactivated').post((req, res) => new user_controller_1.UserController().turnOnDeactivated(req, res));
 userRouter.route('/turnOffDeactivated').post((req, res) => new user_controller_1.UserController().turnOffDeactivated(req, res));
+userRouter.route('/getAllUsersWaitingRegistration').get((req, res) => new user_controller_1.UserController().getAllUsersWaitingRegistration(req, res));
+userRouter.route('/activateUser').post((req, res) => new user_controller_1.UserController().activateUser(req, res));
+userRouter.route('/deactivateUser').post((req, res) => new user_controller_1.UserController().deactivateUser(req, res));
 exports.default = userRouter;

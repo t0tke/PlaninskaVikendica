@@ -237,5 +237,32 @@ export class UserController{
         })
     }
 
+    getAllUsersWaitingRegistration=(req:express.Request,res:express.Response)=>{
+        UserM.find({type: { $ne: 'admin' }, pendingApproval: true}).then(users=>{
+            res.json(users)
+        }).catch(err=>{
+            console.log(err)
+            res.json([])
+        })
+    }
+
+    activateUser=(req:express.Request,res:express.Response)=>{
+        UserM.updateOne({username:req.body.username},{active:true, pendingApproval:false}).then(ok=>{
+            res.json(1)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
+    deactivateUser=(req:express.Request,res:express.Response)=>{
+        UserM.updateOne({username:req.body.username},{active:false, pendingApproval:false}).then(ok=>{
+            res.json(1)
+        }).catch(err=>{
+            console.log(err)
+            res.json(-1)
+        })
+    }
+
 
 }

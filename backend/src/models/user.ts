@@ -61,7 +61,11 @@ const userSchema = new mongoose.Schema(
   deactivated: {
     type: Boolean,
     default: false
-  }
+  },
+   pendingApproval: { 
+    type: Boolean, 
+    default: true 
+  }   
 
 }, { versionKey: false });
 

@@ -206,6 +206,30 @@ class UserController {
                 res.json(-1);
             });
         };
+        this.getAllUsersWaitingRegistration = (req, res) => {
+            user_1.default.find({ type: { $ne: 'admin' }, pendingApproval: true }).then(users => {
+                res.json(users);
+            }).catch(err => {
+                console.log(err);
+                res.json([]);
+            });
+        };
+        this.activateUser = (req, res) => {
+            user_1.default.updateOne({ username: req.body.username }, { active: true, pendingApproval: false }).then(ok => {
+                res.json(1);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
+        this.deactivateUser = (req, res) => {
+            user_1.default.updateOne({ username: req.body.username }, { active: false, pendingApproval: false }).then(ok => {
+                res.json(1);
+            }).catch(err => {
+                console.log(err);
+                res.json(-1);
+            });
+        };
     }
 }
 exports.UserController = UserController;

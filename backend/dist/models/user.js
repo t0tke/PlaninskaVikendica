@@ -51,6 +51,10 @@ const userSchema = new mongoose_1.default.Schema({
     deactivated: {
         type: Boolean,
         default: false
+    },
+    pendingApproval: {
+        type: Boolean,
+        default: true
     }
 }, { versionKey: false });
 exports.default = mongoose_1.default.model('UserModel', userSchema, 'users');
