@@ -26,4 +26,8 @@ vikendicaRouter.post(
 
 vikendicaRouter.route('/addOcena').post((req,res)=>new VikendicaController().addOcena(req,res));
 
+vikendicaRouter.route('/dohvatiSveNeblokirane').get((req,res)=>new VikendicaController().dohvatiSveNeblokirane(req,res));
+
+vikendicaRouter.route('/blokirajNa48h').post((req,res)=>new VikendicaController().blokirajNa48h(req,res));
+
 export default vikendicaRouter;

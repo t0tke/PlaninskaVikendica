@@ -14,4 +14,6 @@ vikendicaRouter.route('/getAllVik').get((req, res) => new vikendica_controller_1
 vikendicaRouter.route('/deleteVik').post((req, res) => new vikendica_controller_1.VikendicaController().deleteVik(req, res));
 vikendicaRouter.post('/updateVik', upload_1.default.array('noveSlike'), (req, res) => new vikendica_controller_1.VikendicaController().updateVik(req, res));
 vikendicaRouter.route('/addOcena').post((req, res) => new vikendica_controller_1.VikendicaController().addOcena(req, res));
+vikendicaRouter.route('/dohvatiSveNeblokirane').get((req, res) => new vikendica_controller_1.VikendicaController().dohvatiSveNeblokirane(req, res));
+vikendicaRouter.route('/blokirajNa48h').post((req, res) => new vikendica_controller_1.VikendicaController().blokirajNa48h(req, res));
 exports.default = vikendicaRouter;

@@ -78,7 +78,6 @@ export class VikendicaController{
     }
 
     deleteVik = (req:express.Request,res:express.Response) =>{
-        console.log("TU SAM")
 
         let id=req.body._id;
         VikendicaM.deleteOne({_id:id}).then(ok=>{
@@ -107,7 +106,6 @@ export class VikendicaController{
         const files = req.files as Express.Multer.File[];
         const noveSlike = files.map((f: Express.Multer.File) => f.filename);
 
-        // 🔹 Pronađi vikendicu po vlasniku i nazivu
         VikendicaM.findOne({ _id:_id })
         .then(vik => {
             if (!vik) {
@@ -125,7 +123,6 @@ export class VikendicaController{
             vik.telefon = req.body.telefon;
             vik.koordinate = { lat: Number(req.body.lat), lng: Number(req.body.lng) };
 
-            // 🔹 Obrisi slike koje su označene za brisanje
             if (obrisane.length > 0) {
             vik.galerijaSlika = vik.galerijaSlika.filter(
                 s => !obrisane.includes(s)
@@ -138,12 +135,10 @@ export class VikendicaController{
             });
             }
 
-            // 🔹 Dodaj nove slike
             if (noveSlike.length > 0) {
                 vik.galerijaSlika.push(...noveSlike);
             }
 
-            // 🔹 Sačuvaj izmene
             vik.save()
             .then(() => {
                 console.log('Vikendica uspešno ažurirana')
@@ -164,6 +159,33 @@ export class VikendicaController{
         let ocenica={korisnik:req.body.korisnik, ocena:req.body.ocena, komentar:req.body.komentar, datum:new Date() }
         VikendicaM.updateOne({_id:req.body._id},{ $push: { ocene: ocenica } }).then(ok=>{
             console.log("USEPSAN UPDATE")
+            res.json(1)
+        }).catch(err=>{
+            res.json(-1)
+        })
+    }
+
+    dohvatiSveNeblokirane = (req:express.Request,res:express.Response) =>{
+        const today = new Date();
+
+        VikendicaM.find({
+        $or: [
+            { blokiranaDo: { $exists: false } },                      
+            { blokiranaDo: { $lte: today } }         
+        ]
+        })
+        .then(vikendice => {
+            res.json(vikendice);
+        })
+        .catch(err => {
+            res.json([]);
+        });
+    }
+
+    blokirajNa48h= (req:express.Request,res: express.Response) =>{
+
+        VikendicaM.updateOne({_id:req.body._id},{blokiranaDo: req.body.blokiranaDo }).then(ok=>{
+            console.log("USEPSAN BLOK")
             res.json(1)
         }).catch(err=>{
             res.json(-1)

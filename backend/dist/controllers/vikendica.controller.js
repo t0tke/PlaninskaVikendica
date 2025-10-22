@@ -63,7 +63,6 @@ class VikendicaController {
             });
         };
         this.deleteVik = (req, res) => {
-            console.log("TU SAM");
             let id = req.body._id;
             vikendica_1.default.deleteOne({ _id: id }).then(ok => {
                 console.log("Uspešno obrisan");
@@ -86,7 +85,6 @@ class VikendicaController {
             }
             const files = req.files;
             const noveSlike = files.map((f) => f.filename);
-            // 🔹 Pronađi vikendicu po vlasniku i nazivu
             vikendica_1.default.findOne({ _id: _id })
                 .then(vik => {
                 if (!vik) {
@@ -102,7 +100,6 @@ class VikendicaController {
                 }
                 vik.telefon = req.body.telefon;
                 vik.koordinate = { lat: Number(req.body.lat), lng: Number(req.body.lng) };
-                // 🔹 Obrisi slike koje su označene za brisanje
                 if (obrisane.length > 0) {
                     vik.galerijaSlika = vik.galerijaSlika.filter(s => !obrisane.includes(s));
                     obrisane.forEach(s => {
@@ -112,11 +109,9 @@ class VikendicaController {
                         });
                     });
                 }
-                // 🔹 Dodaj nove slike
                 if (noveSlike.length > 0) {
                     vik.galerijaSlika.push(...noveSlike);
                 }
-                // 🔹 Sačuvaj izmene
                 vik.save()
                     .then(() => {
                     console.log('Vikendica uspešno ažurirana');
@@ -136,6 +131,29 @@ class VikendicaController {
             let ocenica = { korisnik: req.body.korisnik, ocena: req.body.ocena, komentar: req.body.komentar, datum: new Date() };
             vikendica_1.default.updateOne({ _id: req.body._id }, { $push: { ocene: ocenica } }).then(ok => {
                 console.log("USEPSAN UPDATE");
+                res.json(1);
+            }).catch(err => {
+                res.json(-1);
+            });
+        };
+        this.dohvatiSveNeblokirane = (req, res) => {
+            const today = new Date();
+            vikendica_1.default.find({
+                $or: [
+                    { blokiranaDo: { $exists: false } },
+                    { blokiranaDo: { $lte: today } }
+                ]
+            })
+                .then(vikendice => {
+                res.json(vikendice);
+            })
+                .catch(err => {
+                res.json([]);
+            });
+        };
+        this.blokirajNa48h = (req, res) => {
+            vikendica_1.default.updateOne({ _id: req.body._id }, { blokiranaDo: req.body.blokiranaDo }).then(ok => {
+                console.log("USEPSAN BLOK");
                 res.json(1);
             }).catch(err => {
                 res.json(-1);
