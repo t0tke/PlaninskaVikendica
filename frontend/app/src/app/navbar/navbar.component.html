@@ -39,8 +39,8 @@
         }
         @else{
           <ng-container>
-            <li class="nav-item"><a class="nav-link" routerLink="/korisnici">Korisnici</a></li>
-            <li class="nav-item"><a class="nav-link" routerLink="/zahtevi">Zahtevi</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/admin']">Korisnici</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/admin/zahtevi']">Zahtevi</a></li>
             <li class="nav-item"><a class="nav-link" routerLink="/vikendice">Vikendice</a></li>
           </ng-container>
         }

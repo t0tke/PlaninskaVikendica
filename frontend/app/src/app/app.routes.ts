@@ -13,6 +13,8 @@ import { DetaljiPageComponent } from './turista/detalji-page/detalji-page.compon
 import { TuristaRezervacijeComponent } from './turista/turista-rezervacije/turista-rezervacije.component';
 import { VlasnikRezervacijeComponent } from './vlasnik/vlasnik-rezervacije/vlasnik-rezervacije.component';
 import { KorisniciComponent } from './admin/korisnici/korisnici.component';
+import { AdminEditProfileComponent } from './admin/admin-edit-profile/admin-edit-profile.component';
+import { ZahteviComponent } from './admin/zahtevi/zahtevi.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
@@ -29,6 +31,7 @@ export const routes: Routes = [
     {path: 'turista/detalji/:id',component: DetaljiPageComponent},
     {path: 'turista/mojeRezervacije',component: TuristaRezervacijeComponent },
     {path: 'vlasnik/vikendice',component: VikendiceGridComponent },
-    {path: 'vlasnik/rezervacije',component: VlasnikRezervacijeComponent }
-
+    {path: 'vlasnik/rezervacije',component: VlasnikRezervacijeComponent },
+    {path: 'admin/urediProfil/:username',component: AdminEditProfileComponent},
+    {path: 'admin/zahtevi',component:ZahteviComponent}
 ];

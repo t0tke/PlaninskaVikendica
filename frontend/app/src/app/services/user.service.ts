@@ -83,5 +83,19 @@ export class UserService {
      return this.httpClient.post<number>("http://localhost:4000/users/turnOffDeactivated",data)
   }
 
+  getAllUsersWaitingRegistration(){
+    return this.httpClient.get<User[]>("http://localhost:4000/users/getAllUsersWaitingRegistration")
+  }
+
+  activateUser(username:String){
+    const data={username:username}
+    return this.httpClient.post<number>("http://localhost:4000/users/activateUser", data)
+  }
+
+  deactivateUser(username:String){
+    const data={username:username}
+    return this.httpClient.post<number>("http://localhost:4000/users/deactivateUser", data)
+  }
+
 
 }

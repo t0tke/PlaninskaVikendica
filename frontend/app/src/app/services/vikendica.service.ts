@@ -27,7 +27,6 @@ export class VikendicaService {
 
   deleteVik(_id:String){
     const data={_id:_id}
-    alert(JSON.stringify(data))
     return this.httpClient.post<Message>("http://localhost:4000/vikendica/deleteVik",data);
   }
 

@@ -1,0 +1,66 @@
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead {
+  background: linear-gradient(90deg, #198754, #28a745);
+  color: #fff;
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.table tbody tr {
+  transition: transform 0.15s ease, background-color 0.25s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f6fff7;
+  transform: scale(1.01);
+  cursor: pointer;
+}
+
+.user-row td {
+  vertical-align: middle;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* Dugmad */
+.btn-accept {
+  background-color: #198754;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-accept:hover {
+  background-color: #157347;
+  box-shadow: 0 0 6px rgba(25, 135, 84, 0.3);
+}
+
+.btn-reject {
+  background-color: #fff;
+  color: #dc3545;
+  border: 1.5px solid #dc3545;
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-reject:hover {
+  background-color: #dc3545;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(220, 53, 69, 0.3);
+}

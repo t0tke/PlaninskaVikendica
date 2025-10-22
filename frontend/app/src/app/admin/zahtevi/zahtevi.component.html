@@ -1,0 +1,54 @@
+<div class="container mt-4 mb-5">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="fw-semibold text-success mb-0">Zahtevi za registraciju</h3>
+    <span class="badge bg-light text-success border border-success px-3 py-2 shadow-sm">
+      {{ korisnici.length }} zahteva
+    </span>
+  </div>
+
+  <div class="table-responsive shadow rounded-4 overflow-hidden bg-white">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-success text-center">
+        <tr>
+          <th style="width: 5%">#</th>
+          <th style="width: 20%">Korisničko ime</th>
+          <th style="width: 15%">Ime</th>
+          <th style="width: 15%">Prezime</th>
+          <th style="width: 20%">E-mail</th>
+          <th style="width: 10%">Tip</th>
+          <th style="width: 15%">Akcije</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-center">
+        @for (k of korisnici; track k.username; let i = $index) {
+          <tr class="user-row">
+            <td class="fw-bold text-secondary">{{ i + 1 }}</td>
+            <td class="fw-medium text-dark">{{ k.username }}</td>
+            <td>{{ k.firstname }}</td>
+            <td>{{ k.lastname }}</td>
+            <td class="text-muted">{{ k.email }}</td>
+            <td class="fw-medium text-dark text-capitalize">{{ k.type }}</td>
+            <td>
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-accept" (click)="prihvatiKorisnika(k)">
+                  <i class="bi bi-check-circle me-1"></i> Prihvati
+                </button>
+                <button class="btn btn-reject" (click)="odbijKorisnika(k)">
+                  <i class="bi bi-x-circle me-1"></i> Odbij
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="text-muted text-center py-4">
+              <i class="bi bi-person-x fs-4 text-secondary me-2"></i>
+              Nema zahteva za registraciju.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

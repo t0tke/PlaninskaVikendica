@@ -102,7 +102,6 @@ export class EditVikendicaComponent {
 
     this.vikendicaService.azurirajVikendicu(formData).subscribe(data => {
       this.message = data.message;
-      alert(this.message)
       setTimeout(() => {
         this.message = "";
         this.resetForm();

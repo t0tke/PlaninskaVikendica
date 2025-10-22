@@ -12,4 +12,7 @@ export class User {
   type: "turista" | "vlasnik" | "admin" | "guest" | ""= "";  
   active: boolean = false;
   deactivated:boolean=false;
+  pendingApproval:boolean=true;
 }
+
+
