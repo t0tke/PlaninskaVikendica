@@ -48,6 +48,10 @@ rezervacijaRouter.route('/addOcena').post(
     (req, res)=>new RezervacijaController().addOcena(req, res)
 )
 
+rezervacijaRouter.route('/dohvatiPrihvaceneRezervacijebyVikendica').post(
+    (req, res)=>new RezervacijaController().dohvatiPrihvaceneRezervacijebyVikendica(req, res)
+)
+
 
 
 export default rezervacijaRouter;

@@ -130,6 +130,15 @@ class RezervacijaController {
                 res.json(-1);
             });
         };
+        this.dohvatiPrihvaceneRezervacijebyVikendica = (req, res) => {
+            let vikendicaId = req.body._id;
+            rezervacija_1.default.find({ vikendica: vikendicaId, status: 'prihvacena' }).then(rezervacije => {
+                res.json(rezervacije);
+            }).catch(err => {
+                console.log(err);
+                res.json([]);
+            });
+        };
     }
 }
 exports.RezervacijaController = RezervacijaController;

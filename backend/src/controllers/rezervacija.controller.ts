@@ -146,5 +146,16 @@ export class RezervacijaController{
         })
     }
 
+    dohvatiPrihvaceneRezervacijebyVikendica=(req:express.Request,res:express.Response)=>{
+        let vikendicaId=req.body._id
+        
+        RezervacijaM.find({vikendica:vikendicaId, status:'prihvacena'}).then(rezervacije=>{
+            res.json(rezervacije)
+        }).catch(err=>{
+            console.log(err)
+            res.json([])
+        })
+    }
+
 
 }
