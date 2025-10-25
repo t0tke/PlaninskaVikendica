@@ -68,5 +68,10 @@ export class RezervacijaService {
     return this.httpClient.post<number>("http://localhost:4000/rezervacija/addOcena",data)
   }
 
+  dohvatiPrihvaceneRezervacijebyVikendica(_id:String){
+    const data={_id:_id}
+    return this.httpClient.post<Rezervacija[]>("http://localhost:4000/rezervacija/dohvatiPrihvaceneRezervacijebyVikendica",data)
+  }
+
 
 }
