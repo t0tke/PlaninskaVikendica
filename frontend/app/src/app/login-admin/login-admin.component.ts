@@ -28,13 +28,13 @@ export class LoginAdminComponent {
 
   login(){
     this.userService.login(this.username, this.password).subscribe(data=>{
-      localStorage.setItem("loggedIn", JSON.stringify(data.username));
-      localStorage.setItem('user', JSON.stringify({
-          username: data.username,
-          type: data.type,
-          profileImage: data.profileImage
-        }));
       if(data!=null && data.type=="admin"){
+        localStorage.setItem("loggedIn", JSON.stringify(data.username));
+        localStorage.setItem('user', JSON.stringify({
+            username: data.username,
+            type: data.type,
+            profileImage: data.profileImage
+        }));
         this.router.navigate(['admin']).then(() => {
           this.auth.updateUser(data.type || 'guest', data.profileImage);
         });

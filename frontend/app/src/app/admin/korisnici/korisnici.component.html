@@ -1,10 +1,19 @@
 <div class="container mt-4 mb-5">
-  <div class="d-flex align-items-center justify-content-between mb-3">
-    <h3 class="fw-semibold text-success mb-0">Spisak korisnika</h3>
-    <span class="badge bg-light text-success border border-success px-3 py-2 shadow-sm">
-      {{ korisnici.length }} ukupno
-    </span>
+  <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-3">
+      <h3 class="fw-semibold text-success mb-0">Spisak korisnika</h3>
+      <span class="badge bg-light text-success border border-success px-3 py-2 shadow-sm">
+        {{ korisnici.length }} ukupno
+      </span>
+    </div>
+
+    <button class="btn btn-success fw-semibold shadow-sm d-flex align-items-center gap-2"
+            data-bs-toggle="modal" data-bs-target="#createUserModal">
+      <i class="bi bi-person-plus-fill"></i>
+      Dodaj korisnika
+    </button>
   </div>
+
 
   <div class="table-responsive shadow rounded-4 overflow-hidden bg-white">
     <table class="table table-hover align-middle mb-0">
@@ -70,3 +79,126 @@
     </table>
   </div>
 </div>
+
+<div class="modal fade" id="createUserModal" tabindex="-1" aria-labelledby="createUserModalLabel" aria-hidden="true" (hidden.bs.modal)="resetForm()">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0 rounded-4">
+      <div class="modal-header bg-success-subtle">
+        <h5 class="modal-title fw-semibold text-success" id="createUserModalLabel">Dodaj novog korisnika</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+      </div>
+
+      <div class="modal-body">
+        <form  #registerForm="ngForm" id="registerForm" class="row g-3" (ngSubmit)="register()" novalidate>
+
+          <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" id="username" required name="username" [(ngModel)]="user.username">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Email </label>
+              <input type="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" class="form-control" id="email" required placeholder="example@gmail.com" name="email" [(ngModel)]="user.email" #emailModel="ngModel">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Password </label>
+              <input type="password" class="form-control" id="password" required name="password" [(ngModel)]="user.password">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Ime</label>
+              <input type="text" class="form-control" id="firstname" required name="firstname" [(ngModel)]="user.firstname">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Prezime</label>
+              <input type="text" class="form-control" id="lastname" required name="lastname" [(ngModel)]="user.lastname">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Pol</label>
+              <select class="form-select" id="gender" name="gender" required [(ngModel)]="user.gender">
+              <option value="">Izaberi...</option>
+              <option value="M" selected>Muško</option>
+              <option value="Z">Žensko</option>
+              </select>
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Adresa</label>
+              <input type="text" class="form-control" id="address" required name="address" [(ngModel)]="user.address">
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Telefon</label>
+              <input type="tel" class="form-control" id="phone" pattern="^\+3816\d{7,8}$" required placeholder="+381601234567" name="phone" [(ngModel)]="user.phone">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Kreditna kartica</label>
+            <div class="input-group">
+              <input required
+                type="text" 
+                class="form-control" 
+                id="creditCard" 
+                placeholder="xxxx xxxx xxxx xxxx"
+                name="creditCard"
+                [(ngModel)]="user.creditCard"
+                (input)="cardType()">
+
+              @if(typeCard == "visa"){
+                <span class="input-group-text card-icon">
+                  <img src="assets/Visa_Card.svg" alt="Visa">
+                </span>
+              }
+              @else if (typeCard == "master"){
+                <span class="input-group-text card-icon">
+                  <img src="assets/Master_Card.svg" alt="MasterCard">
+                </span>
+              }
+              @else if (typeCard == "dina"){
+                <span class="input-group-text card-icon">
+                  <img src="assets/Dina_Card.svg" alt="Dina">
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="col-md-6">
+              <label class="form-label">Pol</label>
+              <select class="form-select" id="type" name="type" required [(ngModel)]="user.type">
+              <option value="">Izaberi...</option>
+              <option value="turista" selected>Turista</option>
+              <option value="vlasnik">Vlasnik</option>
+              </select>
+          </div>
+
+
+          <div class="col-md-12">
+              <label class="form-label">Profilna slika (100x100 - 300x300 px, JPG/PNG)</label>
+              <input type="file" class="form-control" #fileInput id="profileImage" accept="image/png, image/jpeg" 
+              (change)="selected($event)">
+          </div>
+
+          <div class="col-md-12 text-center">
+              <button type="submit" [disabled]="!registerForm.form.valid" class="btn btn-primary w-100 saveNewUser">Dodaj</button>
+          </div>
+          <div class="col-md-12 text-center mt-2">
+              @if(messageR!="" && messageR!='Aktiviraj korisnika'){
+              <div #errorMsgR class="message-error">
+                  {{ messageR }}
+              </div>
+              }
+              @else if(messageR!="" && messageR=='Aktiviraj korisnika'){
+                <div #errorMsgR class="message-ok">
+                  {{ messageR }}
+                </div>
+              }
+          </div> 
+          </form>
+      </div>
+    </div>
+  </div>
+</div>
+

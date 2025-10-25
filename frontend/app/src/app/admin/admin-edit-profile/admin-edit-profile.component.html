@@ -126,7 +126,84 @@
             </div>
         }
         <div class="text-center mt-3">
+          <div class="text-center mt-3">
+        <button 
+            type="button" 
+            class="btn btn-outline-secondary btn-sm px-4"
+            data-bs-toggle="modal" 
+            data-bs-target="#changePasswordModal"
+            (click)="resetForm()">
+            <i class="bi bi-key me-1"></i> Promeni šifru
+        </button>
         </div>
+        </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header modalheaderr">
+        <h5 class="modal-title text-secondary fw-semibold" id="changePasswordModalLabel">
+          Promena šifre
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+      </div>
+      <div class="modal-body">
+        <form #changeForm="ngForm" (ngSubmit)="changePassword()" novalidate>
+
+          <div class="mb-3 position-relative">
+            <label class="form-label">
+              Nova šifra 
+              <span class="text-primary ms-1" 
+                    style="cursor: pointer;"
+                    data-bs-toggle="tooltip" 
+                    data-bs-placement="right"
+                    title="Lozinka mora imati bar 6 karaktera, jedno veliko slovo, jedno malo slovo, jedan broj i jedan specijalan karakter.">
+                *
+              </span>
+            </label>
+            <input type="password" 
+                   class="form-control" 
+                   required 
+                   [(ngModel)]="newPassword" 
+                   name="newPassword"
+                   pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*]).{6,}$">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Potvrdi novu šifru</label>
+            <input type="password" 
+                   class="form-control" 
+                   required 
+                   [(ngModel)]="confirmPassword" 
+                   name="confirmPassword"
+                   pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*]).{6,}$">
+          </div>
+
+          <div class="text-center">
+            <button type="submit" 
+                    class="btn btn-outline-primary w-100 fw-semibold saveNewPass"
+                    [disabled]="!changeForm.valid || newPassword !== confirmPassword">
+              Sačuvaj novu šifru
+            </button>
+          </div>
+
+          <div class="text-center mt-3">
+            @if(messagePass){
+              <div class="alert py-2 px-3 mt-2"
+                   [class.alert-success]="messagePass.includes('uspešno')"
+                   [class.alert-danger]="!messagePass.includes('uspešno')"
+                   role="alert">
+                {{ messagePass }}
+              </div>
+            }
+          </div>
+
         </form>
       </div>
     </div>

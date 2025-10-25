@@ -56,6 +56,14 @@ export class UserService {
     return this.httpClient.post<Message>("http://localhost:4000/users/profile/changePass",data)
   }
 
+  changePassAdmin(username: string, newPassword: string) {
+    const data={
+      username:username,
+      newPassword:newPassword
+    }
+    return this.httpClient.post<Message>("http://localhost:4000/users/profile/changePassAdmin",data)
+  }
+
   getNumRegTurists(){
     return this.httpClient.get<number>("http://localhost:4000/users/guest/getNumRegTurists")
   }

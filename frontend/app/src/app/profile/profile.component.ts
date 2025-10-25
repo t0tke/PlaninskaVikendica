@@ -147,29 +147,27 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   newPassword: string = '';
   confirmPassword: string = '';
   messagePass: string = "";
+
+  resetForm(){
+    this.oldPassword = '';
+    this.newPassword = '';
+    this.confirmPassword = '';
+    this.messagePass=''
+  }
   
 
   changePassword() {
-  this.userService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
-    this.messagePass=data.message;
+    this.userService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
+      this.messagePass=data.message;
 
-    if (data.message.includes("uspešno")) {
-      setTimeout(() => {
+      if (data.message.includes("uspešno")) {
         this.oldPassword = '';
         this.newPassword = '';
         this.confirmPassword = '';
-
-        const modalEl = document.getElementById('changePasswordModal');
-        const modal = bootstrap.Modal.getInstance(modalEl!);
-        modal?.hide();
+      }
+      setTimeout(() => {
         this.messagePass = "";
       }, 1500);
-    }
-    else{
-      this.oldPassword = '';
-      this.newPassword = '';
-      this.confirmPassword = '';
-    }
-  })
+    })
   }
 }

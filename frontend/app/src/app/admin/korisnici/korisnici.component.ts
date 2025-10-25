@@ -1,12 +1,13 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../models/user';
 import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-korisnici',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './korisnici.component.html',
   styleUrl: './korisnici.component.css'
 })
@@ -38,4 +39,142 @@ export class KorisniciComponent implements OnInit{
   }
 
 
+  @ViewChild('errorMsgR') errorMsgR?: ElementRef;
+  @ViewChild('errorMsg') errorMsg?: ElementRef;
+  @ViewChild('fileInput') fileInput: any;
+
+  user:User=new User();
+  message = ""
+  messageR= ""
+  typeCard=""
+  profileImage:File|null=null
+
+  regexPassword = new RegExp("^(?=[A-Za-z])(?=.*[A-Z])(?=(?:[^a-z]*[a-z]){3,})(?=.*\\d)(?=.*[!@#$%^&*]).{6,10}$");
+  regexDina   = new RegExp("^(3(00|01|02|03)|36|38)\\d{12}$");
+  regexMaster = new RegExp("^5[1-5]\\d{14}$");
+  regexVisa   = new RegExp("^(4539|4556|4916|4532|4929|4485|4716)\\d{12}$");
+  regexCard   = new RegExp("^((3(00|01|02|03)|36|38)\\d{12}|5[1-5]\\d{14}|(4539|4556|4916|4532|4929|4485|4716)\\d{12})$");
+
+  resetForm(){
+    this.user=new User()
+    this.message = ""
+    this.messageR= ""
+    this.typeCard=""
+    this.profileImage=null
+    if (this.fileInput) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
+
+  private scrollToMessage() {
+    if (this.errorMsgR) {
+      this.errorMsgR.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    else if (this.errorMsg) {
+      this.errorMsg.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  register(){
+    const card = (this.user.creditCard || '').replace(/\s+/g, '');
+
+    if(this.user.password.search(this.regexPassword)==-1) {
+      this.messageR="Password: minimalno 6 karaktera, maksimalno 10 karaktera, od toga bar jedno veliko slovo, tri mala slova, jedan broj i jedan specijalni karakter, i mora pocinjati slovom"
+      setTimeout(() => {
+        this.scrollToMessage();
+      }, 100);
+    }
+    else if(card.search(this.regexCard)==-1){
+      this.messageR="Broj kartice je nevalidan"
+      setTimeout(() => {
+        this.scrollToMessage();
+      }, 100);
+    }
+    else{
+        this.messageR=""
+        if(this.profileImage!=null){
+          const img=new Image();
+          const objectUrl=URL.createObjectURL(this.profileImage);
+          img.src=objectUrl;
+
+          img.onload = () => {
+            const width = img.width;
+            const height = img.height;
+
+            if (width < 100 || height < 100 || width > 300 || height > 300) {
+              this.messageR = `Slika mora biti između 100x100 i 300x300 px. Trenutno: ${width}x${height}`;
+              setTimeout(() => {
+                this.scrollToMessage();
+              }, 100);
+            }
+            else{
+              this.sendRegistration();
+            }
+            URL.revokeObjectURL(objectUrl);
+          }
+        }
+        else{
+            this.profileImage=null;
+            this.sendRegistration();
+        }
+    }
+  }
+
+  sendRegistration(){
+
+    // Креирај FormData
+    const formData = new FormData();
+
+    // Додај све податке из user објекта
+    formData.append('username', this.user.username);
+    formData.append('password', this.user.password);
+    formData.append('firstname', this.user.firstname);
+    formData.append('lastname', this.user.lastname);
+    formData.append('gender', this.user.gender);
+    formData.append('address', this.user.address);
+    formData.append('phone', this.user.phone);
+    formData.append('email', this.user.email);
+    formData.append('creditCard', this.user.creditCard);
+    formData.append('type', this.user.type);
+    formData.append('active', this.user.active.toString());
+
+    if (this.profileImage) {
+      formData.append('profileImage', this.profileImage);
+    }
+
+    this.userService.register(formData).subscribe(data => {
+      this.messageR = data.message;
+      if(data.message=="Sačekajte da budete aktivirani"){
+        this.messageR="Aktiviraj korisnika"
+        this.user = new User();
+        this.profileImage = null;
+        this.message=""
+
+        if (this.fileInput) {
+        this.fileInput.nativeElement.value = "";
+    }
+
+      }
+      setTimeout(() => {
+        this.scrollToMessage();
+      }, 100);
+    });
+  }
+
+    
+  cardType(){
+      const card = (this.user.creditCard || '').replace(/\s+/g, '');
+
+      if (this.regexDina.test(this.user.creditCard)) this.typeCard='dina';
+      else if (this.regexMaster.test(this.user.creditCard)) this.typeCard='master';
+      else if (this.regexVisa.test(this.user.creditCard)) this.typeCard='visa';
+      else {this.typeCard=""}
+  }
+
+  selected(event:any){
+    const file=event.target.files[0];
+    if(file){
+      this.profileImage=file;
+    }
+  }
 }

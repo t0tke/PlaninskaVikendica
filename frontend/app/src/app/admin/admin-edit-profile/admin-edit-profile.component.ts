@@ -4,6 +4,7 @@ import { UserService } from '../../services/user.service';
 import { User } from '../../models/user';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+declare var bootstrap: any;
 
 @Component({
   selector: 'app-admin-edit-profile',
@@ -26,6 +27,9 @@ export class AdminEditProfileComponent implements OnInit{
         this.creditCard=this.loggedIn.creditCard
         this.profileImage=null
         this.message=""
+        this.newPassword = ''
+        this.confirmPassword = ''
+        this.messagePass = ""
       })
     }
   }
@@ -125,5 +129,33 @@ export class AdminEditProfileComponent implements OnInit{
       this.profileImage=file;
     }
   }
+
+  newPassword: string = '';
+  confirmPassword: string = '';
+  messagePass: string = "";
+
+  resetForm(){
+    this.newPassword = '';
+    this.confirmPassword = '';
+    this.messagePass = '';
+  }
+  
+
+  changePassword() {
+    this.userService.changePassAdmin(this.loggedIn.username, this.newPassword)
+      .subscribe(data => {
+        this.messagePass = data.message;
+
+        if (data.message.includes('uspešno')) {
+          this.newPassword = '';
+          this.confirmPassword = '';
+        }
+
+        setTimeout(() => {
+            this.messagePass = '';
+          }, 3000);
+      });
+  }
+
   
 }
