@@ -162,6 +162,24 @@ export class UserController{
             });
     }
 
+    changePassAdmin = (req: express.Request, res: express.Response) => {
+        const username = req.body.username;
+        const newPassword = req.body.newPassword;
+
+        bcrypt.hash(newPassword, 10).then((hashed) => {
+            UserM.updateOne({ username }, { $set: { password: hashed } }).then(() => {
+                console.log("Uspesnoo")
+                return res.json({ message: "Lozinka uspešno promenjena" });
+            }).catch((err) => {
+                console.error("Greška prilikom ažuriranja lozinke:", err);
+                return res.json({ message: "Greška pri ažuriranju lozinke" });
+            });
+        }).catch((err) => {
+            console.error("Greška prilikom heširanja:", err);
+            return res.status(500).json({ message: "Greška pri heširanju lozinke" });
+        });
+    }
+
     search = (req:express.Request,res:express.Response) =>{
         
         let filter: any = {};

@@ -145,6 +145,22 @@ class UserController {
                 return res.status(500).json({ message: "Greška na serveru" });
             });
         };
+        this.changePassAdmin = (req, res) => {
+            const username = req.body.username;
+            const newPassword = req.body.newPassword;
+            bcrypt_1.default.hash(newPassword, 10).then((hashed) => {
+                user_1.default.updateOne({ username }, { $set: { password: hashed } }).then(() => {
+                    console.log("Uspesnoo");
+                    return res.json({ message: "Lozinka uspešno promenjena" });
+                }).catch((err) => {
+                    console.error("Greška prilikom ažuriranja lozinke:", err);
+                    return res.json({ message: "Greška pri ažuriranju lozinke" });
+                });
+            }).catch((err) => {
+                console.error("Greška prilikom heširanja:", err);
+                return res.status(500).json({ message: "Greška pri heširanju lozinke" });
+            });
+        };
         this.search = (req, res) => {
             let filter = {};
             if (req.body.filterMesto && req.body.filterMesto.trim() !== '') {
