@@ -21,11 +21,30 @@ export class RezervacijaController{
             status: "naCekanju"
         }
 
-        new RezervacijaM(rezervacija).save().then(ok=>{
-            res.json({message: "Uspešno slanje zahteva za rezervaciju"})
-        }).catch(err=>{
-            res.json({message: "Neuspešno slanje zahteva za rezervaciju"})
-        })
+        RezervacijaM.findOne({
+            vikendica: rezervacija.vikendica,
+            status: "prihvacena",
+            $or: [
+            { start: { $lt: rezervacija.end }, end: { $gt: rezervacija.start } },
+            ],
+        }).then((postojeca) => {
+            if (postojeca) {
+                return res.json({message:"Vikendica je već rezervisana u izabranom periodu. Izaberite druge datume.",});
+            }
+            new RezervacijaM(rezervacija).save().then(() =>
+                res.json({message: "Uspešno slanje zahteva za rezervaciju",})
+                ).catch((err) => {
+                    console.error(err);
+                    res.json({
+                        message: "Neuspešno slanje zahteva za rezervaciju",
+                    });
+                });
+         }).catch((err) => {
+            console.error(err);
+            res.json({
+                message: "Greška pri proveri rezervacija",
+            });
+        });
     }
 
     dohvatiMojeAktuelneRez=(req:express.Request,res:express.Response)=>{
@@ -47,6 +66,14 @@ export class RezervacijaController{
         })
     }
 
+    dohvatiMojeRezervacije=(req:express.Request,res:express.Response)=>{
+        RezervacijaM.find({vlasnik:req.body.vlasnikUsername}).then(rezervacije=>{
+            res.json(rezervacije)
+        }).catch(err=>{
+            console.log(err)
+            res.json([])
+        })
+    }
     
     dohvatiNeobradjeneRezervacije = (req: express.Request, res: express.Response) => {
         const danas=new Date()

@@ -56,6 +56,10 @@ rezervacijaRouter.route('/dohvatiMojeOdbijeneRezervacije').post(
     (req, res)=>new RezervacijaController().dohvatiMojeOdbijeneRezervacije(req, res)
 )
 
+rezervacijaRouter.route('/dohvatiMojeRezervacije').post(
+    (req, res)=>new RezervacijaController().dohvatiMojeRezervacije(req, res)
+)
+
 
 
 export default rezervacijaRouter;

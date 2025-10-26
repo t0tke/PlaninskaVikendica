@@ -20,10 +20,27 @@ class RezervacijaController {
                 vlasnik: req.body.vlasnik,
                 status: "naCekanju"
             };
-            new rezervacija_1.default(rezervacija).save().then(ok => {
-                res.json({ message: "Uspešno slanje zahteva za rezervaciju" });
-            }).catch(err => {
-                res.json({ message: "Neuspešno slanje zahteva za rezervaciju" });
+            rezervacija_1.default.findOne({
+                vikendica: rezervacija.vikendica,
+                status: "prihvacena",
+                $or: [
+                    { start: { $lt: rezervacija.end }, end: { $gt: rezervacija.start } },
+                ],
+            }).then((postojeca) => {
+                if (postojeca) {
+                    return res.json({ message: "Vikendica je već rezervisana u izabranom periodu. Izaberite druge datume.", });
+                }
+                new rezervacija_1.default(rezervacija).save().then(() => res.json({ message: "Uspešno slanje zahteva za rezervaciju", })).catch((err) => {
+                    console.error(err);
+                    res.json({
+                        message: "Neuspešno slanje zahteva za rezervaciju",
+                    });
+                });
+            }).catch((err) => {
+                console.error(err);
+                res.json({
+                    message: "Greška pri proveri rezervacija",
+                });
             });
         };
         this.dohvatiMojeAktuelneRez = (req, res) => {
@@ -37,6 +54,14 @@ class RezervacijaController {
         };
         this.dohvatiMojeOdbijeneRezervacije = (req, res) => {
             rezervacija_1.default.find({ turista: req.body.turista, status: 'odbijena' }).then(rezervacije => {
+                res.json(rezervacije);
+            }).catch(err => {
+                console.log(err);
+                res.json([]);
+            });
+        };
+        this.dohvatiMojeRezervacije = (req, res) => {
+            rezervacija_1.default.find({ vlasnik: req.body.vlasnikUsername }).then(rezervacije => {
                 res.json(rezervacije);
             }).catch(err => {
                 console.log(err);

@@ -19,4 +19,5 @@ rezervacijaRouter.route('/getFinishedRezervation').post((req, res) => new rezerv
 rezervacijaRouter.route('/addOcena').post((req, res) => new rezervacija_controller_1.RezervacijaController().addOcena(req, res));
 rezervacijaRouter.route('/dohvatiPrihvaceneRezervacijebyVikendica').post((req, res) => new rezervacija_controller_1.RezervacijaController().dohvatiPrihvaceneRezervacijebyVikendica(req, res));
 rezervacijaRouter.route('/dohvatiMojeOdbijeneRezervacije').post((req, res) => new rezervacija_controller_1.RezervacijaController().dohvatiMojeOdbijeneRezervacije(req, res));
+rezervacijaRouter.route('/dohvatiMojeRezervacije').post((req, res) => new rezervacija_controller_1.RezervacijaController().dohvatiMojeRezervacije(req, res));
 exports.default = rezervacijaRouter;
