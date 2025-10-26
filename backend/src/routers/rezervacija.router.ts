@@ -52,6 +52,10 @@ rezervacijaRouter.route('/dohvatiPrihvaceneRezervacijebyVikendica').post(
     (req, res)=>new RezervacijaController().dohvatiPrihvaceneRezervacijebyVikendica(req, res)
 )
 
+rezervacijaRouter.route('/dohvatiMojeOdbijeneRezervacije').post(
+    (req, res)=>new RezervacijaController().dohvatiMojeOdbijeneRezervacije(req, res)
+)
+
 
 
 export default rezervacijaRouter;

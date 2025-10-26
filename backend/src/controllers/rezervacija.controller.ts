@@ -38,6 +38,15 @@ export class RezervacijaController{
         })
     }
 
+    dohvatiMojeOdbijeneRezervacije=(req:express.Request,res:express.Response)=>{
+        RezervacijaM.find({turista:req.body.turista, status:'odbijena'}).then(rezervacije=>{
+            res.json(rezervacije)
+        }).catch(err=>{
+            console.log(err)
+            res.json([])
+        })
+    }
+
     
     dohvatiNeobradjeneRezervacije = (req: express.Request, res: express.Response) => {
         const danas=new Date()

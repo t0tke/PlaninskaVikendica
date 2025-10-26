@@ -35,6 +35,14 @@ class RezervacijaController {
                 res.json([]);
             });
         };
+        this.dohvatiMojeOdbijeneRezervacije = (req, res) => {
+            rezervacija_1.default.find({ turista: req.body.turista, status: 'odbijena' }).then(rezervacije => {
+                res.json(rezervacije);
+            }).catch(err => {
+                console.log(err);
+                res.json([]);
+            });
+        };
         this.dohvatiNeobradjeneRezervacije = (req, res) => {
             const danas = new Date();
             rezervacija_1.default.find({
