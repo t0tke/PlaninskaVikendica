@@ -157,7 +157,20 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   
 
   changePassword() {
-    this.userService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
+    if(this.oldPassword==this.newPassword){
+      this.messagePass="Nova sifra mora biti razlicita od trenutne"
+      setTimeout(() => {
+          this.messagePass = "";
+        }, 3000);
+    }
+    else if(this.newPassword!=this.confirmPassword){
+      this.messagePass="Nova sifra i njena potvrda nisu iste"
+      setTimeout(() => {
+          this.messagePass = "";
+        }, 3000);
+    }
+    else{
+      this.userService.changePass(this.loggedIn.username, this.oldPassword, this.newPassword).subscribe(data=>{
       this.messagePass=data.message;
 
       if (data.message.includes("uspešno")) {
@@ -166,8 +179,9 @@ export class ProfileComponent implements OnInit, AfterViewInit{
         this.confirmPassword = '';
       }
       setTimeout(() => {
-        this.messagePass = "";
-      }, 1500);
-    })
+          this.messagePass = "";
+        }, 1500);
+      })
+    }
   }
 }

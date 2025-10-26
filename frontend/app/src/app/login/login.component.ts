@@ -54,7 +54,7 @@ export class LoginComponent {
           type: data.type,
           profileImage: data.profileImage
         }));
-        this.router.navigate(["turista"]).then(() => {
+        this.router.navigate(["profile"]).then(() => {
           this.auth.updateUser(data.type || 'guest', data.profileImage);
         });
       }
@@ -66,7 +66,7 @@ export class LoginComponent {
           type: data.type,
           profileImage: data.profileImage
         }));
-        this.router.navigate(["vlasnik"]).then(() => {
+        this.router.navigate(["profile"]).then(() => {
           this.auth.updateUser(data.type || 'guest', data.profileImage);
         });
       }
@@ -164,8 +164,8 @@ export class LoginComponent {
         this.message=""
 
         if (this.fileInput) {
-        this.fileInput.nativeElement.value = "";
-    }
+          this.fileInput.nativeElement.value = "";
+        }
 
       }
       setTimeout(() => {

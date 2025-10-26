@@ -18,6 +18,7 @@
           <th style="width: 10%">Otkazivanje</th>
         </tr>
       </thead>
+      @if (vikendice.length && rezervacije.length) {
       <tbody class="text-center">
         @for (r of rezervacije; track r._id; let i = $index) {
           <tr class="rez-row">
@@ -45,6 +46,7 @@
           </tr>
         }
       </tbody>
+    }
     </table>
   </div>
 </div>
@@ -156,5 +158,46 @@
                 (click)="potvrdiOcenu()">Sačuvaj ocenu</button>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="container mt-5 mb-5">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="fw-semibold text-danger mb-0">Odbijene rezervacije</h3>
+    <span class="badge bg-light text-danger border border-danger px-3 py-2 shadow-sm">
+      {{ odbijeneRezervacije.length }} odbijenih
+    </span>
+  </div>
+
+  <div class="table-responsive shadow rounded-4 overflow-hidden bg-white">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-danger text-center">
+        <tr>
+          <th style="width: 5%">#</th>
+          <th style="width: 25%">Vikendica</th>
+          <th style="width: 20%">Početak</th>
+          <th style="width: 20%">Kraj</th>
+          <th style="width: 30%">Razlog odbijanja</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        @for (r of odbijeneRezervacije; track r._id; let i = $index) {
+          <tr>
+            <td class="fw-bold text-secondary">{{ i + 1 }}</td>
+            <td class="fw-medium text-dark">{{ vikendiceZaOdbijene[i].naziv }}</td>
+            <td><span class="date-pill">{{ r.start | date:'dd.MM.yyyy. HH:mm' }}</span></td>
+            <td><span class="date-pill">{{ r.end | date:'dd.MM.yyyy. HH:mm' }}</span></td>
+            <td class="fst-italic text-muted">{{ r.odbijenica }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-muted text-center py-4">
+              <i class="bi bi-x-circle fs-4 text-secondary me-2"></i>
+              Nema odbijenih rezervacija.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
 </div>

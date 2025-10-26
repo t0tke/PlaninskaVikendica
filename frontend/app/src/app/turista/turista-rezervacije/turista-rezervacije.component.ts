@@ -32,10 +32,23 @@ export class TuristaRezervacijeComponent implements OnInit{
       })
 
       this.rezervacijaService.getFinishedRezervation(this.username).subscribe(data=>{
-        this.arhiva=data
+        this.arhiva=data.sort(
+          (a, b) => new Date(b.end).getTime() - new Date(a.end).getTime()
+        );
         for(let i=0;i<this.arhiva.length;i++){
           this.vikendicaService.getVikById(this.arhiva[i].vikendica).subscribe(data=>{
             this.vikendiceArhiva[i]=data
+          })
+        }
+      })
+
+      this.rezervacijaService.dohvatiMojeOdbijeneRezervacije(this.username).subscribe(data=>{
+        this.odbijeneRezervacije=data.sort(
+          (a, b) => new Date(b.end).getTime() - new Date(a.end).getTime()
+        );
+        for(let i=0;i<this.odbijeneRezervacije.length;i++){
+          this.vikendicaService.getVikById(this.odbijeneRezervacije[i].vikendica).subscribe(data=>{
+            this.vikendiceZaOdbijene[i]=data
           })
         }
       })
@@ -52,6 +65,9 @@ export class TuristaRezervacijeComponent implements OnInit{
   trenutnaOcena=0
   komentar=''
   aktivnaRezervacija?:Rezervacija;
+
+  odbijeneRezervacije:Rezervacija[]=[]
+  vikendiceZaOdbijene:Vikendica[]=[]
 
 
   canCancel(start:Date){
