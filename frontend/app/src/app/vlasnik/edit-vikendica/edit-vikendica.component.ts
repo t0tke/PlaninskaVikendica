@@ -61,7 +61,6 @@ export class EditVikendicaComponent {
       try {
         const data = JSON.parse(e.target.result);
 
-        // popunjavanje forme iz JSON fajla
         this.vikendica.naziv = data.naziv;
         this.vikendica.mesto = data.mesto;
         this.vikendica.opis = data.opis;

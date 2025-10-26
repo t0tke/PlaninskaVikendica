@@ -17,6 +17,7 @@ import { AdminEditProfileComponent } from './admin/admin-edit-profile/admin-edit
 import { ZahteviComponent } from './admin/zahtevi/zahtevi.component';
 import { VikendiceAdminComponent } from './admin/vikendice-admin/vikendice-admin.component';
 import { StatistikaComponent } from './vlasnik/statistika/statistika.component';
+import { KalendarComponent } from './vlasnik/kalendar/kalendar.component';
 
 export const routes: Routes = [
     {path: "", component: VikendiceGridComponent},
@@ -37,6 +38,7 @@ export const routes: Routes = [
     {path: 'vlasnik/statistika',component: StatistikaComponent },
     {path: 'admin/urediProfil/:username',component: AdminEditProfileComponent},
     {path: 'admin/zahtevi',component:ZahteviComponent},
-    {path: 'admin/vikendice',component:VikendiceAdminComponent}
+    {path: 'admin/vikendice',component:VikendiceAdminComponent},
+    { path: 'vlasnik/kalendar', component: KalendarComponent }
 
 ];

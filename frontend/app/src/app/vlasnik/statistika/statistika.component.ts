@@ -72,7 +72,6 @@ export class StatistikaComponent implements OnInit{
     return [vikend, radni];
   }
 
-  // --------- Chart.js crtači -----------
   barChart: any;
   pieChart: any;
 

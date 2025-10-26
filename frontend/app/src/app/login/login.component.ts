@@ -136,10 +136,7 @@ export class LoginComponent {
 
   sendRegistration(){
 
-    // Креирај FormData
     const formData = new FormData();
-
-    // Додај све податке из user објекта
     formData.append('username', this.user.username);
     formData.append('password', this.user.password);
     formData.append('firstname', this.user.firstname);

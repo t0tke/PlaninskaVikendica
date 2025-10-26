@@ -1,0 +1,67 @@
+.modal {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.fc {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 0.85rem;
+}
+
+.fc-daygrid-day {
+  min-height: 90px !important;
+}
+
+/* manji naslovi i razmak */
+.fc-toolbar-title {
+  font-size: 1.2rem !important;
+}
+
+.fc .fc-daygrid-event {
+  font-size: 0.8rem;
+  line-height: 1rem;
+  padding: 1px 4px;
+}
+
+.custom-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #fff;
+  width: 420px;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+textarea.form-control {
+  resize: none;
+}
+
+.btn-success {
+  background-color: #4caf50;
+  border: none;
+}
+
+.btn-danger {
+  background-color: #d9534f;
+  border: none;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f0f0f0;
+}

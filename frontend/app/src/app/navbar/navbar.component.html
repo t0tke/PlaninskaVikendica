@@ -1,22 +1,18 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
   <div class="container-fluid">
 
-    <!-- Logo -->
     <a class="navbar-brand d-flex align-items-center" [routerLink]="getHomeRoute()">
       <img src="../../assets/Mountain3.svg" width="30" height="30" class="d-inline-block align-top me-2" alt="">
       <strong>Vikendica+</strong>
     </a>
 
-    <!-- Hamburger (za male ekrane) -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Glavni sadržaj -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-      <!-- Leva strana -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
         @if(typeLogged=='guest'){
@@ -34,6 +30,7 @@
           <ng-container>
             <li class="nav-item"><a class="nav-link" [routerLink]="['/vlasnik/rezervacije']">Rezervacije</a></li>
             <li class="nav-item"><a class="nav-link" [routerLink]="['/vlasnik/vikendice']">Moje vikendice</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/vlasnik/kalendar']">Kalendar</a></li>
             <li class="nav-item"><a class="nav-link" [routerLink]="[('/vlasnik/statistika')]">Statistika</a></li>
           </ng-container>
         }
@@ -47,10 +44,8 @@
 
       </ul>
 
-      <!-- Desna strana -->
       <div class="d-flex align-items-center">
 
-        <!-- 👤 AVATAR DROPDOWN -->
         <div class="dropdown">
           <a href="#" class="d-flex align-items-center text-decoration-none" id="avatarDropdown"
              role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -69,7 +64,6 @@
             }
           </a>
 
-          <!-- Dropdown meni -->
           <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="avatarDropdown">
 
             @if(typeLogged=='guest'){

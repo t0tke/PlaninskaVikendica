@@ -31,6 +31,11 @@ export class RezervacijaService {
     return this.httpClient.post<Rezervacija[]>("http://localhost:4000/rezervacija/dohvatiNeobradjeneRezervacije", data)
   }
 
+  dohvatiMojeRezervacije(vlasnik:String){
+    const data={vlasnikUsername:vlasnik}
+    return this.httpClient.post<Rezervacija[]>("http://localhost:4000/rezervacija/dohvatiMojeRezervacije", data)
+  }
+
   prihvatiRezervaciju(id:String){
     const data={_id:id}
     return this.httpClient.post<Message>("http://localhost:4000/rezervacija/prihvati", data)

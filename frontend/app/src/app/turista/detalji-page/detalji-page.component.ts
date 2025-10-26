@@ -48,13 +48,13 @@ export class DetaljiPageComponent implements OnInit{
     const { lat, lng } = this.vikendica.koordinate;
     const map = L.map('map').setView([lat, lng], 13);
 
-    // Dodaj OpenStreetMap sloj
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    // Marker
+
     L.marker([lat, lng])
       .addTo(map)
       .bindPopup(`<b>${this.vikendica.naziv}</b><br>${this.vikendica.mesto}`)

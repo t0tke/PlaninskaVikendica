@@ -102,10 +102,8 @@ export class ProfileComponent implements OnInit, AfterViewInit{
   }
 
   sendUpdate(){ 
-    // Креирај FormData
     const formData = new FormData();
 
-    // Додај све податке из user објекта
     formData.append('username',this.loggedIn.username);
     formData.append('firstname', this.firstname);
     formData.append('lastname', this.lastname);

@@ -56,29 +56,24 @@
     </div>
     }
 
-  <!-- 🔍 PRETRAGA I SORTIRANJE -->
   @if (user.type === 'guest' || user.type === 'turista') {
     <div class="row justify-content-center mb-4">
       <div class="col-12 col-md-10 col-lg-8">
         <div class="card shadow-sm border-0 p-3 rounded-4">
           <div class="row g-3 align-items-center">
             
-            <!-- Naziv -->
             <div class="col-md-4">
               <input type="text" class="form-control" placeholder="Naziv vikendice" [(ngModel)]="filterNaziv" />
             </div>
 
-            <!-- Mesto -->
             <div class="col-md-4">
               <input type="text" class="form-control" placeholder="Mesto" [(ngModel)]="filterMesto" />
             </div>
 
-            <!-- Pretraži -->
             <div class="col-md-2 d-grid">
               <button class="btn btn-success" (click)="pretrazi()">Pretraži</button>
             </div>
 
-            <!-- Sortiranje -->
             <div class="col-md-2">
               <div class="dropdown d-grid">
                 <button
@@ -105,7 +100,6 @@
     </div>
   }
 
-  <!-- 🔹 GRID VIKENDICA -->
   <div class="row justify-content-center g-4">
     @for (v of prikazaneVikendice; track v._id) {
       <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-3 d-flex justify-content-center">
@@ -138,14 +132,12 @@
               <div class="mb-3 d-flex flex-column align-items-center">
                 <div class="rating-wrapper d-inline-flex align-items-center justify-content-center">
                   <div class="stars position-relative d-inline-block">
-                    <!-- sive pozadinske zvezdice -->
                     <div class="stars-bg text-muted">
                       @for (i of [1, 2, 3, 4, 5]; track $index) {
                         <i class="bi bi-star"></i>
                       }
                     </div>
 
-                    <!-- zlatni sloj koji se popunjava procentualno -->
                     <div
                       class="stars-fill text-warning position-absolute top-0 start-0 overflow-hidden"
                       [style.width.%]="(getProsecnaOcena(v) / 5) * 100"
@@ -172,7 +164,6 @@
             >
               <span class="fw-bold text-success fs-5">{{ odrediCenu(v) }} €/noć</span>
 
-              <!-- 🔹 TURISTA / GOST -->
               @if (user.type === 'turista') {
                 <a
                   class="btn btn-outline-success btn-sm px-4 py-2 fw-semibold"
@@ -182,7 +173,6 @@
                 </a>
               }
 
-              <!-- 🔹 VLASNIK -->
               @if (user.type === 'vlasnik') {
                 <div class="d-flex gap-2">
                   <button
@@ -208,25 +198,21 @@
     }
   </div>
 
-    <!-- 🔸 PAGINACIJA -->
     @if (vikendice.length > vikendicePoStrani && ukupnoStrana > 1) {
     <div class="d-flex justify-content-center mt-5">
         <nav aria-label="Pagination">
         <ul class="pagination pagination-sm mb-0">
 
-            <!-- ◀ PREV -->
             <li class="page-item" [class.disabled]="trenutnaStrana === 1">
             <a class="page-link" (click)="promeniStranu(trenutnaStrana - 1)">«</a>
             </li>
 
-            <!-- 🔢 BROJEVI STRANICA -->
             @for (page of range(ukupnoStrana); track page) {
             <li class="page-item" [class.active]="page + 1 === trenutnaStrana">
                 <a class="page-link" (click)="promeniStranu(page + 1)">{{ page + 1 }}</a>
             </li>
             }
 
-            <!-- ▶ NEXT -->
             <li class="page-item" [class.disabled]="trenutnaStrana === ukupnoStrana">
             <a class="page-link" (click)="promeniStranu(trenutnaStrana + 1)">»</a>
             </li>

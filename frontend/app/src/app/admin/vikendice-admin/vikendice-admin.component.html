@@ -21,7 +21,6 @@
 
       <tbody class="text-center">
         @for (v of vikendice; track v._id; let i = $index) {
-          <!-- crveno ako poslednje 3 ocene < 2 -->
           <tr [class.table-danger]="isSlabaVikendica(v)">
             <td class="fw-bold text-secondary">{{ i + 1 }}</td>
             <td class="fw-medium text-dark">{{ v.naziv }}</td>
