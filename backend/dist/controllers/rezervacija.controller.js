@@ -142,7 +142,7 @@ class RezervacijaController {
             });
         };
         this.getFinishedRezervation = (req, res) => {
-            console.log(req.body.turista);
+            //console.log(req.body.turista);
             const danas = new Date();
             rezervacija_1.default.find({
                 turista: req.body.turista,
@@ -157,7 +157,7 @@ class RezervacijaController {
         this.addOcena = (req, res) => {
             let ocenica = { korisnik: req.body.korisnik, ocena: req.body.ocena, komentar: req.body.komentar, datum: new Date() };
             rezervacija_1.default.updateOne({ _id: req.body._id }, { ocena: ocenica }).then(ok => {
-                console.log("USEPSAN UPDATE");
+                //console.log("USEPSAN UPDATE");
                 res.json(1);
             }).catch(err => {
                 res.json(-1);

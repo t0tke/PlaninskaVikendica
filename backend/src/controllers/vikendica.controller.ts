@@ -57,7 +57,7 @@ export class VikendicaController{
 
         if(id){
             VikendicaM.findOne({_id:id}).then(vikendica=>{
-                console.log(vikendica)
+                //console.log(vikendica)
                 res.json(vikendica)
             }).catch(err=>{
                 console.log(err)
@@ -81,7 +81,7 @@ export class VikendicaController{
 
         let id=req.body._id;
         VikendicaM.deleteOne({_id:id}).then(ok=>{
-            console.log("Uspešno obrisan");
+            //console.log("Uspešno obrisan");
             res.json({message:"Uspešno obrisan"});
         }).catch(err=>{
             res.json({message:"Bezuspešno obrisan"})
@@ -89,8 +89,8 @@ export class VikendicaController{
     }
 
     updateVik = (req:express.Request, res:express.Response) => {
-        console.log('BODY:', req.body);
-        console.log('FILES:', req.files);
+        //console.log('BODY:', req.body);
+        //console.log('FILES:', req.files);
 
         let obrisaneSlike=req.body.obrisaneSlike
         let _id=req.body._id;
@@ -141,7 +141,7 @@ export class VikendicaController{
 
             vik.save()
             .then(() => {
-                console.log('Vikendica uspešno ažurirana')
+                //console.log('Vikendica uspešno ažurirana')
                 res.json({ message: 'Vikendica uspešno ažurirana' });
             })
             .catch(err => {
@@ -158,7 +158,7 @@ export class VikendicaController{
     addOcena= (req:express.Request,res: express.Response) =>{
         let ocenica={korisnik:req.body.korisnik, ocena:req.body.ocena, komentar:req.body.komentar, datum:new Date() }
         VikendicaM.updateOne({_id:req.body._id},{ $push: { ocene: ocenica } }).then(ok=>{
-            console.log("USEPSAN UPDATE")
+            //console.log("USEPSAN UPDATE")
             res.json(1)
         }).catch(err=>{
             res.json(-1)
@@ -185,7 +185,7 @@ export class VikendicaController{
     blokirajNa48h= (req:express.Request,res: express.Response) =>{
 
         VikendicaM.updateOne({_id:req.body._id},{blokiranaDo: req.body.blokiranaDo }).then(ok=>{
-            console.log("USEPSAN BLOK")
+            //console.log("USEPSAN BLOK")
             res.json(1)
         }).catch(err=>{
             res.json(-1)

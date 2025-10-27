@@ -88,9 +88,9 @@ class UserController {
             });
         };
         this.updateUser = (req, res) => {
-            console.log('>>> updateUser pozvan!');
-            console.log(req.body);
-            console.log(req.file);
+            //console.log('>>> updateUser pozvan!');
+            //console.log(req.body); 
+            //console.log(req.file); 
             user_1.default.updateOne({ username: req.body.username }, {
                 $set: {
                     firstname: req.body.firstname,
@@ -164,10 +164,10 @@ class UserController {
         this.search = (req, res) => {
             let filter = {};
             if (req.body.filterMesto && req.body.filterMesto.trim() !== '') {
-                filter.mesto = { $regex: req.body.filterMesto, $options: 'i' }; // 🔍 contains + ignore case
+                filter.mesto = { $regex: req.body.filterMesto, $options: 'i' };
             }
             if (req.body.filterNaziv && req.body.filterNaziv.trim() !== '') {
-                filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' }; // 🔍 contains + ignore case
+                filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' };
             }
             vikendica_1.default.find(filter).then(vikendice => res.json(vikendice)).catch(err => {
                 console.log(err);

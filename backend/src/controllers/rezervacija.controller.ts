@@ -159,7 +159,7 @@ export class RezervacijaController{
     };
 
     getFinishedRezervation = (req: express.Request, res: express.Response) => {
-        console.log(req.body.turista)
+        //console.log(req.body.turista)
         const danas=new Date();
         RezervacijaM.find({
             turista:req.body.turista,
@@ -175,7 +175,7 @@ export class RezervacijaController{
     addOcena = (req:express.Request,res: express.Response) =>{
         let ocenica={korisnik:req.body.korisnik, ocena:req.body.ocena, komentar:req.body.komentar, datum:new Date() }
         RezervacijaM.updateOne({_id:req.body._id},{ocena:ocenica}).then(ok=>{
-            console.log("USEPSAN UPDATE")
+            //console.log("USEPSAN UPDATE")
             res.json(1)
         }).catch(err=>{
             res.json(-1)

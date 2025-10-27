@@ -29,8 +29,8 @@ export class UserController{
     }
 
     register = (req: express.Request, res: express.Response)=>{
-        console.log(req.body); 
-        console.log(req.file); 
+        //console.log(req.body); 
+        //console.log(req.file); 
 
         let profileImage=""
         if (req.file) {
@@ -138,7 +138,7 @@ export class UserController{
 
                 bcrypt.hash(newPassword, 10).then((hashed) => {
                     UserM.updateOne({ username }, { $set: { password: hashed } }).then(() => {
-                        console.log("Uspesnoo")
+                        //console.log("Uspesnoo")
                         return res.json({ message: "Lozinka uspešno promenjena" });
                         }).catch((err) => {
                             console.error("Greška prilikom ažuriranja lozinke:", err);
@@ -164,7 +164,7 @@ export class UserController{
 
         bcrypt.hash(newPassword, 10).then((hashed) => {
             UserM.updateOne({ username }, { $set: { password: hashed } }).then(() => {
-                console.log("Uspesnoo")
+                //console.log("Uspesnoo")
                 return res.json({ message: "Lozinka uspešno promenjena" });
             }).catch((err) => {
                 console.error("Greška prilikom ažuriranja lozinke:", err);

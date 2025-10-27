@@ -46,7 +46,7 @@ class VikendicaController {
             //console.log(id)
             if (id) {
                 vikendica_1.default.findOne({ _id: id }).then(vikendica => {
-                    console.log(vikendica);
+                    //console.log(vikendica)
                     res.json(vikendica);
                 }).catch(err => {
                     console.log(err);
@@ -65,15 +65,15 @@ class VikendicaController {
         this.deleteVik = (req, res) => {
             let id = req.body._id;
             vikendica_1.default.deleteOne({ _id: id }).then(ok => {
-                console.log("Uspešno obrisan");
+                //console.log("Uspešno obrisan");
                 res.json({ message: "Uspešno obrisan" });
             }).catch(err => {
                 res.json({ message: "Bezuspešno obrisan" });
             });
         };
         this.updateVik = (req, res) => {
-            console.log('BODY:', req.body);
-            console.log('FILES:', req.files);
+            //console.log('BODY:', req.body);
+            //console.log('FILES:', req.files);
             let obrisaneSlike = req.body.obrisaneSlike;
             let _id = req.body._id;
             let obrisane = [];
@@ -114,7 +114,7 @@ class VikendicaController {
                 }
                 vik.save()
                     .then(() => {
-                    console.log('Vikendica uspešno ažurirana');
+                    //console.log('Vikendica uspešno ažurirana')
                     res.json({ message: 'Vikendica uspešno ažurirana' });
                 })
                     .catch(err => {
@@ -130,7 +130,7 @@ class VikendicaController {
         this.addOcena = (req, res) => {
             let ocenica = { korisnik: req.body.korisnik, ocena: req.body.ocena, komentar: req.body.komentar, datum: new Date() };
             vikendica_1.default.updateOne({ _id: req.body._id }, { $push: { ocene: ocenica } }).then(ok => {
-                console.log("USEPSAN UPDATE");
+                //console.log("USEPSAN UPDATE")
                 res.json(1);
             }).catch(err => {
                 res.json(-1);
@@ -153,7 +153,7 @@ class VikendicaController {
         };
         this.blokirajNa48h = (req, res) => {
             vikendica_1.default.updateOne({ _id: req.body._id }, { blokiranaDo: req.body.blokiranaDo }).then(ok => {
-                console.log("USEPSAN BLOK");
+                //console.log("USEPSAN BLOK")
                 res.json(1);
             }).catch(err => {
                 res.json(-1);
