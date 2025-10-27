@@ -77,9 +77,7 @@ export class UserController{
                     res.json({ message: "Neuspešno registrovanje." });
                     }
             })
-        })
-
-        
+        }) 
     }
 
     getUser = (req:express.Request, res:express.Response)=>{
@@ -93,9 +91,9 @@ export class UserController{
     }
 
     updateUser = (req: express.Request, res: express.Response)=>{
-        console.log('>>> updateUser pozvan!');
-        console.log(req.body); 
-        console.log(req.file); 
+        //console.log('>>> updateUser pozvan!');
+        //console.log(req.body); 
+        //console.log(req.file); 
 
         UserM.updateOne(
         { username: req.body.username },
@@ -121,8 +119,6 @@ export class UserController{
     }
 
     
-
-
     changePass = (req: express.Request, res: express.Response) => {
         const username = req.body.username;
         const oldPassword = req.body.oldPassword;
@@ -184,11 +180,11 @@ export class UserController{
         
         let filter: any = {};
         if (req.body.filterMesto && req.body.filterMesto.trim() !== '') {
-            filter.mesto = { $regex: req.body.filterMesto, $options: 'i' }; // 🔍 contains + ignore case
+            filter.mesto = { $regex: req.body.filterMesto, $options: 'i' };
         }
 
         if (req.body.filterNaziv && req.body.filterNaziv.trim() !== '') {
-            filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' }; // 🔍 contains + ignore case
+            filter.naziv = { $regex: req.body.filterNaziv, $options: 'i' }; 
         }
         
         VikendicaM.find(filter).then(

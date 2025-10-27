@@ -43,7 +43,7 @@ userRouter.route('/guest/getNumRegTurists').get(
 )
 
 userRouter.route('/guest/getNumRegOwners').get(
-    (req,res)=>new UserController().getNumRegTurists(req,res)
+    (req,res)=>new UserController().getNumRegOwners(req,res)
 )
 
 userRouter.route('/getAllActiveUsers').get(
