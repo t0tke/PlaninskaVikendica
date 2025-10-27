@@ -32,8 +32,8 @@ class UserController {
             });
         };
         this.register = (req, res) => {
-            console.log(req.body);
-            console.log(req.file);
+            //console.log(req.body); 
+            //console.log(req.file); 
             let profileImage = "";
             if (req.file) {
                 profileImage = req.file.filename;
@@ -126,7 +126,7 @@ class UserController {
                     }
                     bcrypt_1.default.hash(newPassword, 10).then((hashed) => {
                         user_1.default.updateOne({ username }, { $set: { password: hashed } }).then(() => {
-                            console.log("Uspesnoo");
+                            //console.log("Uspesnoo")
                             return res.json({ message: "Lozinka uspešno promenjena" });
                         }).catch((err) => {
                             console.error("Greška prilikom ažuriranja lozinke:", err);
@@ -150,7 +150,7 @@ class UserController {
             const newPassword = req.body.newPassword;
             bcrypt_1.default.hash(newPassword, 10).then((hashed) => {
                 user_1.default.updateOne({ username }, { $set: { password: hashed } }).then(() => {
-                    console.log("Uspesnoo");
+                    //console.log("Uspesnoo")
                     return res.json({ message: "Lozinka uspešno promenjena" });
                 }).catch((err) => {
                     console.error("Greška prilikom ažuriranja lozinke:", err);
