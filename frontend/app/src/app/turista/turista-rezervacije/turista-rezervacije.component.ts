@@ -45,7 +45,7 @@ export class TuristaRezervacijeComponent implements OnInit{
       this.rezervacijaService.dohvatiMojeOdbijeneRezervacije(this.username).subscribe(data=>{
         this.odbijeneRezervacije=data.sort(
           (a, b) => new Date(b.end).getTime() - new Date(a.end).getTime()
-        );
+        )
         for(let i=0;i<this.odbijeneRezervacije.length;i++){
           this.vikendicaService.getVikById(this.odbijeneRezervacije[i].vikendica).subscribe(data=>{
             this.vikendiceZaOdbijene[i]=data

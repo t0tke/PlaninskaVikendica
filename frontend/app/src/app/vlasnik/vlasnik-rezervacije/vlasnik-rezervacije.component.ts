@@ -20,7 +20,6 @@ export class VlasnikRezervacijeComponent implements OnInit{
       if(x!=null) this.username=JSON.parse(x)
       this.rezervacijaService.dohvatiNeobradjeneRezervacije(this.username).subscribe(data=>{
         this.rezervacije=data
-        this.rezervacije=data
         for(let i=0;i<this.rezervacije.length;i++){
           this.vikendicaService.getVikById(this.rezervacije[i].vikendica).subscribe(data=>{
             this.vikendice[i]=data
