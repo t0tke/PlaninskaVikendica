@@ -17,7 +17,7 @@
 
         @if(typeLogged=='guest'){
           <ng-container>
-            <li class="nav-item"><a class="nav-link" routerLink="/vikendice">Vikendice</a></li>
+            <li class="nav-item"><a class="nav-link" [routerLink]="['/']">Vikendice</a></li>
           </ng-container>
         }
         @else if(typeLogged=='turista'){

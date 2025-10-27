@@ -37,7 +37,7 @@
   padding: 20px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
-  max-width: 500px; /* smanjuje širinu kartice */
+  max-width: 500px; 
   margin: 0 auto;
 }
 
@@ -50,13 +50,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 400px; /* više u visinu */
+  height: 400px; 
 }
 
 canvas {
   width: 100% !important;
-  max-width: 450px !important; /* da ne budu preširoki */
-  height: 350px !important; /* povećana visina */
+  max-width: 450px !important; 
+  height: 350px !important;
 }
 
 .text-muted {

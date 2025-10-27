@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 
-/* zelena oznaka za datume */
+
 .date-pill {
   background: #eaf8ed;
   color: #198754;
@@ -37,7 +37,7 @@
   font-weight: 500;
 }
 
-/* dugme za prihvatanje */
+
 .btn-accept {
   background-color: #198754;
   color: #fff;
@@ -54,7 +54,7 @@
   box-shadow: 0 0 6px rgba(25, 135, 84, 0.3);
 }
 
-/* dugme za odbijanje */
+
 .btn-reject {
   background-color: #fff;
   color: #dc3545;

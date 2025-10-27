@@ -10,7 +10,7 @@
 }
 
 .pagination .page-link {
-  color: #198754; /* Bootstrap zelena */
+  color: #198754;
   border: none;
   font-weight: 500;
 }
@@ -21,7 +21,7 @@
   box-shadow: 0 0 6px rgba(25, 135, 84, 0.3);
 }
 
-/* Statističke kartice */
+
 .stat-box {
   flex: 1 1 180px;
   min-width: 200px;
@@ -45,7 +45,7 @@
 }
 
 .text-success {
-  color: #00A86B !important; /* ista zelena kao na karticama */
+  color: #00A86B !important; 
 }
 
 .text-secondary {
@@ -69,11 +69,11 @@
     line-height: 1;
 
     .stars-bg {
-      color: #dcdcdc; /* svetlosiva pozadina */
+      color: #dcdcdc; 
     }
 
     .stars-fill {
-      color: #FFD700; /* zlatna boja */
+      color: #FFD700; 
       white-space: nowrap;
       transition: width 0.3s ease;
     }

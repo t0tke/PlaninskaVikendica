@@ -1,12 +1,11 @@
-/* Header sivo umesto zelene */
+
 .card-header {
-  background-color: #f8f9fa !important; /* Bootstrap secondary siva */
+  background-color: #f8f9fa !important;
   color: rgb(59, 59, 59) !important;
 }
 
-/* Plavo dugme za "Sačuvaj vikendicu" */
 .btn-success {
-  background-color: #0d6efd !important; /* Bootstrap primary plava */
+  background-color: #0d6efd !important; 
   border-color: #0d6efd !important;
 }
 
