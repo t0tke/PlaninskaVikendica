@@ -1,128 +1,71 @@
-# Planinska vikendica
+# Planinska Vikendica — Mountain Cabin Booking Platform
 
-![Planinska vikendica](frontend/app/src/assets/Logo.svg)
+![Planinska Vikendica](frontend/app/src/assets/Logo.svg)
 
-**Planinska vikendica** je full-stack veb aplikacija za pregled, oglašavanje i rezervaciju planinskih vikendica. Sistem podržava različite tipove korisnika — turiste, vlasnike vikendica i administratore — sa funkcionalnostima prilagođenim svakoj ulozi.
+A full-stack web application for listing, discovering and booking mountain cabins, developed for the Internet Application Programming course at the University of Belgrade, School of Electrical Engineering.
 
-Projekat je razvijen u okviru predmeta **Programiranje internet aplikacija** na Elektrotehničkom fakultetu Univerziteta u Beogradu.
+The application supports three registered roles — tourists, cabin owners and administrators — and public browsing for guests. It combines an Angular frontend, an Express REST API and MongoDB persistence.
 
-## Funkcionalnosti
+## Features
 
-### Gost
+| Role | Main capabilities |
+| --- | --- |
+| Guest | Browse cabins, search by name or location, sort listings, register and sign in |
+| Tourist | View cabin details, photo galleries and maps; request reservations, calculate prices, view and cancel bookings, review completed stays and manage a profile |
+| Owner | Manage cabin listings, photo galleries, prices and locations; accept or reject booking requests, view availability calendars and reservation statistics, and manage a profile |
+| Administrator | Approve or reject registrations, manage user accounts, inspect listings, temporarily block poorly rated cabins, and administer user details |
 
-- pregled dostupnih vikendica;
-- pretraga po nazivu i mestu;
-- sortiranje rezultata;
-- registracija turista i vlasnika;
-- prijavljivanje na sistem.
+## Architecture
 
-### Turista
+```mermaid
+flowchart LR
+    A[Angular frontend] -->|HTTP / REST| B[Express API]
+    B --> C[MongoDB via Mongoose]
+    B --> D[Local image uploads]
+```
 
-- pregled detalja vikendice, galerije fotografija i lokacije na mapi;
-- slanje zahteva za rezervaciju za izabrani period;
-- obračun ukupne cene boravka;
-- pregled aktuelnih, završenih i odbijenih rezervacija;
-- otkazivanje rezervacije;
-- ocenjivanje vikendice i ostavljanje komentara nakon boravka;
-- pregled i izmena ličnog profila.
+## Technology stack
 
-### Vlasnik
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Angular 18, TypeScript, Angular Material, Bootstrap, Leaflet, FullCalendar, Chart.js, RxJS |
+| Backend | Node.js, Express, TypeScript, MongoDB, Mongoose, Multer, bcrypt |
 
-- dodavanje, izmena i brisanje sopstvenih vikendica;
-- postavljanje galerije fotografija, cenovnika i lokacije;
-- prihvatanje ili odbijanje zahteva za rezervaciju;
-- pregled svih rezervacija;
-- kalendarski prikaz zauzetosti vikendica;
-- statistički prikaz rezervacija po mesecima i danima;
-- pregled i izmena ličnog profila.
-
-### Administrator
-
-- odobravanje i odbijanje novih registracija;
-- pregled, izmena, aktiviranje, deaktiviranje i brisanje korisnika;
-- pregled vikendica;
-- privremeno blokiranje vikendica sa uzastopnim lošim ocenama;
-- administrativna izmena korisničkih podataka i lozinki.
-
-## Tehnologije
-
-### Frontend
-
-- Angular 18
-- TypeScript
-- Angular Material
-- Bootstrap 5
-- Leaflet
-- FullCalendar
-- Chart.js
-- RxJS
-
-### Backend
-
-- Node.js
-- Express
-- TypeScript
-- MongoDB
-- Mongoose
-- Multer
-- bcrypt
-
-## Organizacija projekta
+## Repository structure
 
 ```text
-PlaninskaVikendica/
-├── backend/
-│   ├── src/
-│   │   ├── config/          # Podešavanje otpremanja datoteka
-│   │   ├── controllers/     # Poslovna logika aplikacije
-│   │   ├── models/          # Mongoose modeli
-│   │   ├── routers/         # Express rute
-│   │   └── server.ts        # Pokretanje servera i povezivanje sa bazom
-│   ├── uploads/             # Profilne slike i slike vikendica
-│   └── package.json
-└── frontend/
-    └── app/
-        ├── src/app/
-        │   ├── admin/       # Administratorske stranice
-        │   ├── turista/     # Funkcionalnosti za turiste
-        │   ├── vlasnik/     # Funkcionalnosti za vlasnike
-        │   ├── services/    # Komunikacija sa backendom
-        │   └── models/      # Klijentski modeli podataka
-        └── package.json
+backend/
+  src/
+    config/       Upload configuration
+    controllers/  Business logic
+    models/       Mongoose models
+    routers/      Express routes
+    server.ts     Application and database initialization
+  uploads/        Uploaded images
+  package.json
+frontend/
+  app/
+    src/app/
+      admin/      Administration views
+      turista/    Tourist views
+      vlasnik/    Owner views
+      services/   Backend communication
+      models/     Client data models
+    package.json
 ```
 
-## Preduslovi
+## Local development
 
-Za lokalno pokretanje potrebni su:
-
-- [Node.js](https://nodejs.org/) i npm;
-- [MongoDB Community Server](https://www.mongodb.com/try/download/community);
-- Angular CLI 18, opciono instaliran globalno:
-
-```bash
-npm install -g @angular/cli@18
-```
-
-## Pokretanje aplikacije
-
-### 1. Kloniranje repozitorijuma
+Requirements: Node.js and npm, a local MongoDB server, and optionally Angular CLI 18.
 
 ```bash
 git clone https://github.com/t0tke/PlaninskaVikendica.git
 cd PlaninskaVikendica
 ```
 
-### 2. Pokretanje MongoDB baze
+Start MongoDB. The backend defaults to `mongodb://127.0.0.1:27017/planinska_vikendica`. Collections are created on the first write.
 
-Pokrenuti lokalni MongoDB servis. Backend se povezuje na:
-
-```text
-mongodb://127.0.0.1:27017/planinska_vikendica
-```
-
-Baza i kolekcije biće formirane prilikom prvog upisa podataka.
-
-### 3. Pokretanje backenda
+### Backend
 
 ```bash
 cd backend
@@ -133,15 +76,11 @@ npm run build
 npm start
 ```
 
-Backend je dostupan na adresi:
+The backend is expected at `http://localhost:4000`.
 
-```text
-http://localhost:4000
-```
+### Frontend
 
-### 4. Pokretanje frontenda
-
-U novom terminalu:
+In a separate terminal, from the repository root:
 
 ```bash
 cd frontend/app
@@ -150,39 +89,31 @@ npm install chart.js
 npm start
 ```
 
-Aplikacija je dostupna na adresi:
+Open `http://localhost:4200`.
 
-```text
-http://localhost:4200
-```
+The additional dependency-install commands reflect the original manifests and setup instructions. The package manifests are unchanged; these commands have not been rerun as part of this documentation update.
 
-## Model podataka
+## Data model
 
-Aplikacija koristi tri glavne MongoDB kolekcije:
-
-| Kolekcija | Namena |
+| Collection | Purpose |
 | --- | --- |
-| `users` | korisnički nalozi, uloge, kontakt podaci i status registracije |
-| `vikendice` | podaci o vikendicama, cenovnici, fotografije, lokacije i ocene |
-| `rezervacije` | termini, gosti, cena, status zahteva i ocena boravka |
+| `users` | Accounts, roles, contact information and registration status |
+| `vikendice` | Cabin listings, prices, images, locations and reviews |
+| `rezervacije` | Bookings, guests, pricing, request status and reviews |
 
-Status rezervacije može biti: `naCekanju`, `prihvacena`, `odbijena` ili `otkazana`.
+Reservation statuses: `naCekanju` (pending), `prihvacena` (accepted), `odbijena` (rejected), `otkazana` (cancelled).
 
-## API
+## REST API
 
-Glavne grupe REST ruta su:
-
-| Putanja | Opis |
+| Route group | Responsibility |
 | --- | --- |
-| `/users` | prijava, registracija, profil i administracija korisnika |
-| `/vikendica` | kreiranje, pregled, izmena, brisanje i ocenjivanje vikendica |
-| `/rezervacija` | kreiranje i obrada rezervacija, istorija i statistika |
-| `/uploads` | pristup otpremljenim slikama |
+| `/users` | Accounts, sign-in, registration, profiles and administration |
+| `/vikendica` | Cabin listing management and reviews |
+| `/rezervacija` | Booking creation, processing, history and statistics |
+| `/uploads` | Access to uploaded images |
 
-## Napomena
+The frontend expects the backend on port 4000; the backend expects a local MongoDB instance. For a different development environment, adjust the URLs in the Angular services and the connection string in `backend/src/server.ts`.
 
-Frontend očekuje backend na adresi `http://localhost:4000`, dok backend očekuje lokalnu MongoDB bazu na podrazumevanoj adresi i portu. Za korišćenje drugih adresa potrebno je izmeniti URL-ove u Angular servisima i MongoDB konekcioni string u `backend/src/server.ts`.
+## Author
 
-## Autor
-
-[Mihailo Todorović](https://github.com/t0tke)
+[Mihailo Todorović](https://github.com/t0tke) · School of Electrical Engineering, University of Belgrade
